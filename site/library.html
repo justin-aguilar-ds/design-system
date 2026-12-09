@@ -1,26 +1,93 @@
-<!-- The Library page: the system recomposing from a page to a tool as the
-     hero, then the patterns and components (the build inserts the lists). -->
-<section class="showcase" aria-label="The system, from page to tool">
-  <div class="showcase-screens" id="showcase-screens">
-    <div class="segmented showcase-device" role="group" aria-label="Screen" id="showcase-device">
-      <span class="segmented-indicator" aria-hidden="true"></span>
-      <button class="segmented-option t-control is-active" type="button" aria-pressed="true" value="phone">Phone</button>
-      <button class="segmented-option t-control" type="button" aria-pressed="false" value="desktop">Desktop</button>
-    </div>
-    <div class="screen-box is-desktop-box" aria-hidden="true"><div class="screen is-desktop" data-size="desktop"></div></div>
-    <div class="screen-box is-phone-box" aria-hidden="true"><div class="screen is-phone" data-size="phone"></div></div>
-  </div>
-  <div class="showcase-steps">
-    <div class="showcase-scale">
-      <div class="segmented" role="group" aria-label="Step" id="showcase-steps">
-        <span class="segmented-indicator" aria-hidden="true"></span>
-        <button class="segmented-option t-control is-active" type="button" aria-pressed="true" value="0">Object</button>
-        <button class="segmented-option t-control" type="button" aria-pressed="false" value="1">Text</button>
-        <button class="segmented-option t-control" type="button" aria-pressed="false" value="2">Media</button>
-        <button class="segmented-option t-control" type="button" aria-pressed="false" value="3">Chart</button>
-        <button class="segmented-option t-control" type="button" aria-pressed="false" value="4">Tool</button>
-      </div>
-      <div class="showcase-ends"><span class="t-mono">Expressive</span><span class="t-mono">Tool</span></div>
+<!-- The Library page: three phone screens built from the library's own
+     components, live — a trip, a tracker, a tool's controls — then the
+     patterns and components (the build inserts the lists). On a wide
+     screen the three stand side by side; on a phone, swipe between them. -->
+<section class="showcase" aria-label="Three screens built from the library">
+  <div class="showcase-stage" id="showcase-stage">
+    <div class="showcase-row">
+
+      <!-- A page: a trip. A title and its figure, the trip as a timeline,
+           the bookings as list rows, one action in the bottom slot. -->
+      <div class="screen-box" data-screen="0"><div class="screen">
+        <div class="sc-page">
+          <div class="sc-head">
+            <h2 class="t-display">Lisbon</h2>
+            <div class="sc-figure"><span class="t-mono">Dec 4–9</span><span class="t-title">5 nights</span></div>
+          </div>
+          <ol class="timeline" aria-label="Trip">
+            <li class="timeline-step is-done"><span class="timeline-dot" aria-hidden="true"></span><span class="t-body">Booked</span><span class="t-mono">Oct 2</span></li>
+            <li class="timeline-step is-done"><span class="timeline-dot" aria-hidden="true"></span><span class="t-body">Flights confirmed</span><span class="t-mono">Oct 3</span></li>
+            <li class="timeline-step is-current" aria-current="step"><span class="timeline-dot" aria-hidden="true"></span><span class="t-body">Check in</span><span class="t-mono">Now</span></li>
+            <li class="timeline-step"><span class="timeline-dot" aria-hidden="true"></span><span class="t-body">Fly out</span><span class="t-mono">Dec 4</span></li>
+          </ol>
+          <ul class="list-rows" aria-label="Bookings">
+            <li><button type="button" class="list-row"><span class="list-row-lead" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l14-5-4 9-3-3-3 2z"/></svg></span><span class="list-row-body"><span class="list-row-name t-label">TAP 1351</span><span class="list-row-value t-label">06:40</span><span class="list-row-sub t-body">Heathrow to Lisbon</span></span></button></li>
+            <li><button type="button" class="list-row"><span class="list-row-lead" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7h14v9M3 12h14M7 7V4h6v3"/></svg></span><span class="list-row-body"><span class="list-row-name t-label">Casa do Largo</span><span class="list-row-value t-label">£612</span><span class="list-row-sub t-body">Alfama, five nights</span></span></button></li>
+          </ul>
+        </div>
+        <div class="bottom-slot"><button class="button button--large surface surface--rest surface--pill t-label" type="button">Check in</button></div>
+      </div></div>
+
+      <!-- A tracker: the figure, a value a day, the records under it. -->
+      <div class="screen-box" data-screen="1"><div class="screen">
+        <div class="sc-page">
+          <div class="sc-head">
+            <div class="sc-figure"><span class="t-mono">This week</span><span class="t-display ink-gain">+$18.87</span></div>
+          </div>
+          <div class="calendar" aria-label="Net by day" data-prefix="$" data-weeks="3">
+            <script type="application/json">{"end":"2026-11-09","values":{"2026-10-20":-10,"2026-10-21":-10.24,"2026-10-22":8.02,"2026-10-23":-10,"2026-10-24":-0.33,"2026-10-25":-5,"2026-10-26":-5,"2026-10-28":-5,"2026-10-29":0.3,"2026-10-30":-0.28,"2026-10-31":10.16,"2026-11-01":4.76,"2026-11-02":-15,"2026-11-03":0,"2026-11-04":-0.65,"2026-11-05":8.98,"2026-11-06":-5,"2026-11-07":-1.15,"2026-11-08":12.4}}</script>
+          </div>
+          <ul class="list-rows" aria-label="Bets">
+            <li><button type="button" class="list-row"><span class="list-row-body"><span class="list-row-name t-label">Tatum o26.5 pts</span><span class="list-row-value t-label ink-gain">+$18.87</span><span class="list-row-sub t-body">Nov 8, at +115</span></span></button></li>
+            <li><button type="button" class="list-row"><span class="list-row-body"><span class="list-row-name t-label">Jokic o9.5 ast</span><span class="list-row-value t-label ink-loss">−$1.15</span><span class="list-row-sub t-body">Nov 7, at −120</span></span></button></li>
+          </ul>
+        </div>
+        <div class="bottom-slot">
+          <nav class="segmented segmented--large" aria-label="Views">
+            <span class="segmented-indicator" aria-hidden="true"></span>
+            <button class="segmented-option t-label is-active" type="button" aria-pressed="true">Week</button>
+            <button class="segmented-option t-label" type="button" aria-pressed="false">Season</button>
+          </nav>
+        </div>
+      </div></div>
+
+      <!-- A tool's controls: the work on the stage, its controls in a panel. -->
+      <div class="screen-box" data-screen="2"><div class="screen">
+        <div class="sc-page">
+          <div class="sc-work"><span class="sc-ripple" id="sc-ripple">Ripple</span></div>
+          <div class="control-panel-fields sc-fields">
+            <div class="slider-field">
+              <label class="t-mono" for="sc-size">Size</label>
+              <span class="slider">
+                <span class="slider-track" aria-hidden="true"><span class="slider-progress"></span></span>
+                <input class="slider-input" id="sc-size" type="range" min="24" max="56" value="40">
+                <output class="slider-value t-mono" for="sc-size">40</output>
+              </span>
+            </div>
+            <div class="control-field">
+              <span class="t-mono" id="sc-face-l">Face</span>
+              <div class="segmented" role="group" aria-labelledby="sc-face-l" id="sc-face">
+                <span class="segmented-indicator" aria-hidden="true"></span>
+                <button class="segmented-option t-control is-active" type="button" aria-pressed="true" value="sans">Sans</button>
+                <button class="segmented-option t-control" type="button" aria-pressed="false" value="mono">Mono</button>
+              </div>
+            </div>
+            <div class="control-field">
+              <span class="t-mono" id="sc-lines-l">Lines</span>
+              <div class="stepper surface surface--rest surface--pill" data-min="1" data-max="4">
+                <button class="stepper-step" type="button" aria-label="Fewer"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                <input class="stepper-input" id="sc-lines" inputmode="numeric" aria-labelledby="sc-lines-l" value="2">
+                <button class="stepper-step" type="button" aria-label="More"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5h6M5 2v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+              </div>
+            </div>
+            <div class="control-field">
+              <span class="t-mono" id="sc-italic-l">Italic</span>
+              <label class="switch"><input class="switch-input" id="sc-italic" type="checkbox" role="switch" aria-labelledby="sc-italic-l"><span class="switch-track"><span class="switch-thumb"></span></span></label>
+            </div>
+          </div>
+        </div>
+      </div></div>
+
     </div>
   </div>
 </section>

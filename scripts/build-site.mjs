@@ -21,7 +21,16 @@ const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
 function forceStates(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/([^{}]+)\{/g, (match, prelude) => {
     if (prelude.trim().startsWith('@')) return match;
-    const selectors = prelude.split(',');
+    // Split on the commas between selectors only, not those inside
+    // :is(…) or :not(…), or the selector list breaks.
+    const selectors = [];
+    let depth = 0, from = 0;
+    [...prelude].forEach((ch, i) => {
+      if (ch === '(') depth++;
+      else if (ch === ')') depth--;
+      else if (ch === ',' && depth === 0) { selectors.push(prelude.slice(from, i)); from = i + 1; }
+    });
+    selectors.push(prelude.slice(from));
     const twins = selectors
       .filter((s) => /:hover/.test(s))
       .map((s) => s.replace(/:hover/g, '.force-hover'));

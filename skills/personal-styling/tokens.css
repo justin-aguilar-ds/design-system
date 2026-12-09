@@ -1,5 +1,5 @@
 /* ============================================================
-   Personal styling tokens — v0.28
+   Personal styling tokens — v0.29
    Extracted from a personal portfolio site, then deliberately tightened.
    Drop this block in verbatim, then build with the tokens.
    Divergences from the source are marked CHANGED / NEW.
@@ -124,19 +124,6 @@ img, video, svg { display: block; max-width: 100%; }
      circle. The quiet fill over the stage, made opaque, so it reads on the
      page and on the stage, and overlapping circles never show through. */
   --color-avatar: #e6e6e6;
-  /* NEW (v0.26): the expressive hero's two colours (patterns/expressive-hero/).
-     A grey ground under grain, and the accent as its ink: the one place the
-     accent is a text colour, and only on this grey. The same in light and
-     dark. A page may change the pair; it is never more than two.
-     CHANGED (v0.27): a mid grey, the system's own grey ink (was #3a3a3a,
-     too dark for the grain to show). The accent clears 3:1 on it, enough
-     for type this large and no smaller. */
-  --color-hero: #808080;
-  --color-hero-ink: var(--color-accent);
-  /* NEW (v0.28): the type on the expressive hero's bloom ground, a field
-     of many colours. White, the same in light and dark: the ground is
-     veiled until white clears 3.5:1 on it. */
-  --color-hero-bloom-ink: #ffffff;
 
   /* TYPE — two families */
   --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -146,16 +133,17 @@ img, video, svg { display: block; max-width: 100%; }
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);     /* enter/exit only */
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* a closing fade that holds, then goes: a menu popping shut */
   /* NEW (v0.23): THE SPRING — the system's signature. Origami's bouncy
-     animation at speed 10, bounciness 10 (tension 299.6, friction 20.57):
-     a pop that overshoots by about 10% and settles. Written as a linear()
+     animation at speed 10, bounciness 5 (tension 299.6, friction 27.05):
+     a pop that overshoots by about 2% and settles. CHANGED (v0.29): from
+     bounciness 10, which read as wobble. Written as a linear()
      curve over the time it takes to settle, so the two always go together:
      on another duration it is a different spring. For transforms that
      arrive — scale and rotate on the way in, a mark appearing, a fill
      moving to a new place, a press springing back. Never for size, layout,
      colour or text, and never for something shrinking to nothing (a spring
      to scale(0) passes zero and flips). See Motion in SKILL.md. */
-  --ease-spring: linear(0, 0.01, 0.035, 0.074, 0.124, 0.181, 0.244, 0.311, 0.38, 0.45, 0.518, 0.585, 0.649, 0.709, 0.766, 0.818, 0.865, 0.907, 0.945, 0.978, 1.006, 1.03, 1.049, 1.065, 1.077, 1.086, 1.092, 1.096, 1.097, 1.097, 1.094, 1.091, 1.086, 1.081, 1.075, 1.068, 1.061, 1.055, 1.048, 1.041, 1.035, 1.029, 1.024, 1.019, 1.014, 1.01, 1.006, 1.003, 1, 0.997, 0.996, 0.994, 0.993, 0.992, 0.991, 0.991, 0.991, 0.991, 0.991, 0.991, 0.992, 0.992, 0.993, 0.993, 0.994, 0.995, 0.995, 0.996, 0.996, 0.997, 0.998, 0.998, 0.999, 0.999, 0.999, 1, 1, 1, 1, 1.001, 1.001, 1);
-  --duration-spring: 648ms;
+  --ease-spring: linear(0, 0.01, 0.034, 0.071, 0.117, 0.169, 0.221, 0.28, 0.339, 0.399, 0.457, 0.513, 0.566, 0.617, 0.664, 0.708, 0.749, 0.783, 0.817, 0.847, 0.874, 0.898, 0.919, 0.937, 0.953, 0.966, 0.977, 0.987, 0.995, 1.001, 1.006, 1.01, 1.014, 1.016, 1.017, 1.018, 1.019, 1.019, 1.019, 1.018, 1.017, 1.016, 1.015, 1.014, 1.013, 1.012, 1.011, 1.01, 1.009, 1.008, 1.007, 1.006, 1.005, 1.005, 1.004, 1.003, 1.003, 1.002, 1.002, 1.001, 1.001, 1.001, 1.001, 1, 1, 1, 1, 1);
+  --duration-spring: 533ms;
   /* hover and colour changes use plain `ease`, never --ease-out */
 
   --duration-fast: 160ms;       /* hover, colour */
@@ -165,10 +153,6 @@ img, video, svg { display: block; max-width: 100%; }
   --duration-slow: 800ms;       /* full-surface takeovers */
   --duration-carousel: 1200ms;  /* NEW (v0.9): the main object settling — listed in the rules, missing until now */
   --duration-instant: 0ms;      /* NEW (v0.7): a press — the response lands with the finger */
-  /* NEW (v0.26): drift — one loop of an expressive hero's motion: a row
-     crossing the stage once. Linear, because it neither arrives nor leaves;
-     slow, because it is decoration. Read by expressive-hero.js. */
-  --duration-drift: 40000ms;
   /* NEW (v0.5): the tooltip's two beats, from the source site. */
   --duration-pop: 350ms;        /* a small surface scaling in from its origin */
   --duration-reveal: 550ms;     /* clip-path text wipe, after the pop */

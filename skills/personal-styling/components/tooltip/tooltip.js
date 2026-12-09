@@ -1,4 +1,4 @@
-/* personal-styling · tooltip · v0.8.0 */
+/* personal-styling · tooltip · v0.8.1 */
 
 // Four declarative pieces:
 //   [data-tooltip="…"]         inline information — grows from the trigger on
@@ -12,7 +12,7 @@
 
 // Mirrors --duration-pop in tokens.css: a closing box shrinks on that
 // duration and is removed once it has. The box opens on the spring, which
-// reaches full size about a quarter of the way through its 648ms; at this
+// reaches full size about 220ms into its 533ms; by this
 // point it is settling, so the text starts its wipe here too.
 const TOOLTIP_POP_MS = 350;
 const TOOLTIP_GAP = 8; // px between a trigger and its tooltip
