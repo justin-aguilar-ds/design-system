@@ -62,10 +62,10 @@ The page placement overrides the stage rules for that screen: the hero is the pa
 
 ## Type
 
-- **Tiered by default.** The title is set large and the values smaller (`data-ratio`, 0.25–0.55 of the title, 0.4 by default). This keeps the title a title and lets long data fit without shrinking everything.
+- **Tiered by default, on the type roles.** The title is set at most at Display (`56px`, `32px` on a phone) and the values at most at Title (`32px`, `24px`), both shrinking from there until they fit. The hero's largest type is the system's largest type; nothing runs past it.
 - **Even** (`data-scale="even"`) sets every item at one size, shrunk until all fit. Use it with `rise` and `cross` when the values matter as much as the title. Stack is always tiered: even stacks read as a list, not a hero.
 - **Values in sans or mono.** `data-values="mono"` sets the values in the mono family, at its usual weight 500, for figures, times and codes. Mono suits tiered heroes and `rise`. A `data` hero at one size always takes sans values: rows of repeated mono read as texture, not as data. Put mono on a busy ground only with `rise`.
-- **The display family at 500 for the title**, drawn by the script and sized from the stage. This is the one place display type runs past 56px. It is a drawing, not a type role, so it never sets the size of anything else.
+- **The display family at 500 for the title**, drawn by the script at no more than the Display size. It is a drawing, not a type role, so it never sets the size of anything else.
 - **Everything in view.** Each item keeps a whole copy inside the stage at rest and all through the motion:
   - A drifting row repeats its item with enough room that a whole copy is always on screen.
   - A large single line glides between the sides and never leaves them.
@@ -91,7 +91,7 @@ The page placement overrides the stage rules for that screen: the hero is the pa
 - On a stage: `<div class="expressive-hero" data-style="stack" data-text="Weekend|Sat 14|Sunny|3 plans" aria-hidden="true"></div>`, right under the page's title, at the gap.
 - As the page's ground: `<header class="expressive-hero expressive-hero--page" data-style="data" data-text="Weekend|Sat 14|Sunny"><h1 class="expressive-hero-title t-display">Weekend</h1></header>`, as the first thing on the page.
 - Filling a box (`.expressive-hero--fill`): a carousel's frame, the stage of stage and sheet, the view of stage and list. The box gives the shape and clips; the hero fills it with no radius or shadow of its own. It redraws on every resize, so it re-fits as the stage shrinks or the list opens.
-- `data-style`, `data-text`, `data-scale`, `data-values` and `data-ratio` set it. Changing any of them redraws it, and so does a resize. `el.expressiveHero.redraw()` forces one.
+- `data-style`, `data-text`, `data-scale` and `data-values` set it. Changing any of them redraws it, and so does a resize. `el.expressiveHero.redraw()` forces one.
 - `data-tempo` scales the speed; leave it at 1.
 - `data-ground`, `data-palette`, `data-form` and `data-ink` set the ground (see Grounds).
 - Load `expressive-hero.css` and `expressive-hero.js`. Needs `tokens.css` v0.28 (`--color-hero`, `--color-hero-ink`, `--color-hero-bloom-ink`, `--duration-drift`).
@@ -108,6 +108,10 @@ What was tried, and what held up. Each was rated over rounds of randomly generat
 - **Every item in view.** Moving type that ran off the edges was replaced by fitted type that keeps all the data readable at rest. It was the largest single gain.
 - **Tiered type.** A large title with smaller values beat equal sizes for `stack` (9 of 10 against 4 of 14) and for `data`. `cross` and `rise` hold at either scale.
 - **Data's rows.** Rows of repeated values held on the grey and on bloom, but not on the wash. On the wash, prefer `stack`, `rise` or `cross`.
+
+## Changes in v0.8.0
+
+- The largest type maps to the type roles: the title at most Display, the values at most Title. `data-ratio` is gone; values take Title.
 
 ## Changes in v0.7.0
 
@@ -129,7 +133,7 @@ What was tried, and what held up. Each was rated over rounds of randomly generat
 ## Changes in v0.4.0
 
 - **Fitted type.** Every item, the title and each value, keeps a whole copy in view at rest and through the motion. Heroes no longer rely on the motion to be read.
-- **Scale and values face.** `data-scale` (tiered, the default, or even), `data-values` (sans or mono) and `data-ratio`. Stack is always tiered; data at one size takes sans values. These are the combinations that held up across about 300 rated heroes on varied data.
+- **Scale and values face.** `data-scale` (tiered, the default, or even) and `data-values` (sans or mono). Stack is always tiered; data at one size takes sans values. These are the combinations that held up across about 300 rated heroes on varied data.
 - **Every style shows the values.** Stack sets them as one line under the title; rise and cross stack them as lines after it.
 - **Four styles.** `stack`, `data`, `rise` and `cross`. `wave`, `ring` and `ticker` are retired: they rated poorly and couldn't keep all the data in view.
 - **When to use it** now covers a missing hero, a hero chart or data point, a tool's intro, an easter egg, and stage and sheet or stage and list.

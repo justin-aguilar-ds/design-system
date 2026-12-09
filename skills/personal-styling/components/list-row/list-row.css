@@ -1,4 +1,4 @@
-/* personal-styling · list-row · v0.3.0 */
+/* personal-styling · list-row · v0.4.0 */
 
 /* A list of records, one value each. The name leads and the value sits on
    the name's line; one sub-line runs under both; a circle can lead the
@@ -13,15 +13,14 @@
 .list-rows > li { border-top: 1px solid var(--color-divider); transition: border-top-color var(--duration-fast) ease; }
 .list-rows > li:first-child { border-top: 0; }
 
-/* CHANGED (v0.2): 24 above and below, so a row has the room of a card
-   beside a card; the leading circle and the text are centred on each
-   other, 16 apart. */
+/* CHANGED (v0.4): 16 above and below, the same 16 as between the circle
+   and the text, so the row is even all round. */
 .list-row {
   -webkit-tap-highlight-color: transparent;   /* the browser's tap flash; the component draws its own pressed state */
   display: flex;
   align-items: center;
   gap: var(--space-16);
-  padding-block: var(--space-24);
+  padding-block: var(--space-16);
   color: inherit;
   text-decoration: none;
   text-align: left;

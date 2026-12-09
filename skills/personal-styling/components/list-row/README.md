@@ -8,7 +8,7 @@ From a bet tracker, where each bet is its name and its result, with the date and
 
 - **Name and value on one line; one sub-line under both.** The name in Label on the left, the value in Label on the right in tabular figures, on the same baseline. Under them, one sub-line in Body, secondary ink: a date, a count, a place, a short sentence. `4px` from the name's line to the sub-line. Two type styles, no mono.
 - **A circle can lead the row.** `36px` (a control's height) on the avatar grey (`--color-avatar`, solid, so it shows on the page and on the stage alike, and overlapping circles never show through), `16px` from the text, centred on the two lines. It holds a `20px` icon in full ink, or an avatar: a person's initials in mono, in the grey ink (`--color-text-secondary`), or their photo. It is a mark, not a button: no edge, no shadow, no hover of its own. A list leads every row or none.
-- **`24px` above and below.** With two lines of text a row is `90px`, divider to divider; with the name alone, `67px`.
+- **`16px` above and below**, the same `16px` as between the circle and the text, so the spacing is even all round. With two lines of text a row is `74px`, divider to divider; with the name alone, `51px`.
 - **Dividers stay.** It sits on the page, a divider between rows, none above the first or below the last, edge to edge under the circle. No card around the list, and never space alone between rows.
 - **Polarity is ink, on the value.** A signed value that is inherently good or bad takes `.ink-gain` or `.ink-loss`. The circle never takes the colour: it stays grey with its icon in black, so each record carries one signal. The name and the sub-line never take it either. A value that isn't settled (open, pushed) stays in the usual ink.
 - **When it's this and when it's a table.** One value worth reading per record, on a phone or in a narrow column: a list row. More than one value to compare down a column: a table (`components/table/`).
@@ -26,6 +26,10 @@ From a bet tracker, where each bet is its name and its result, with the date and
 - Mark the picked row `.is-selected` or `aria-current="true"`.
 - Two sides: `.list-row-main` (`.list-row-name.t-label`, `.list-row-sub.t-mono`) and `.list-row-end` (`.list-row-value.t-label`, `.list-row-sub.t-mono`) in place of the body.
 - A list that scrolls inside a fixed height goes in a scroll fade (`components/scroll-fade/`). A row needs `16px` of room either side for its fill.
+
+## Changes in v0.4.0
+
+- `16px` above and below a row, down from `24px`, matching the spacing inside it.
 
 ## Changes in v0.3.0
 

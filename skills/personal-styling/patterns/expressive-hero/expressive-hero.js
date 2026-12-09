@@ -1,4 +1,4 @@
-/* personal-styling · expressive-hero · v0.7.0 */
+/* personal-styling · expressive-hero · v0.8.0 */
 
 // Draws a page's title, or a title and its values, as large type in slow
 // repeated motion on the hero grey. Every item, the title and each value,
@@ -16,7 +16,9 @@
 //                even: every item one size, shrunk until all fit
 //                stack is always tiered
 //   data-values  sans (default) | mono — the values' face; the title is sans
-//   data-ratio   0.25–0.55, the values' size against the title's (0.4)
+//   The title is never larger than Display (.t-display: 56px, 32px on a
+//   phone) and the values never larger than Title (.t-title: 32px, 24px);
+//   both shrink from there to fit. Read from the type roles at run time.
 //   data-ground  wash | bloom | grey — a painted field in the hero's two
 //                colours (wash), or of many colours (bloom), blurred and
 //                drifting under the type; or the flat hero grey. Left out,
@@ -38,6 +40,15 @@
   const STYLES = ['stack', 'data', 'rise', 'cross'];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const ctx = document.createElement('canvas').getContext('2d');
+  // A type role's font size, as the page's tokens set it at this width.
+  const roleSize = (cls, fallback) => {
+    const probe = document.createElement('span');
+    probe.className = cls; probe.style.cssText = 'position:absolute;visibility:hidden';
+    document.body.append(probe);
+    const px = parseFloat(getComputedStyle(probe).fontSize);
+    probe.remove();
+    return px || fallback;
+  };
   const rootCss = () => getComputedStyle(document.documentElement);
   const face = (mono) => rootCss().getPropertyValue(mono ? '--font-mono' : '--font-display').trim() || (mono ? 'monospace' : 'sans-serif');
   const driftSeconds = () => (parseFloat(rootCss().getPropertyValue('--duration-drift')) || 40000) / 1000;
@@ -124,15 +135,15 @@
 
   // Sizes for the column: each line no wider than the stage (tilt included),
   // then all scaled down together until a period and a line fit the height.
-  function columnSizes(items, W, H, scale, ratio, tilt) {
+  function columnSizes(items, W, H, scale, o, tilt) {
     const across = (it) => it.w * (tilt ? Math.cos(TILT) : 1) + (tilt ? it.cap * Math.sin(TILT) : 0);
     const widthFit = (it) => (W * 0.9) / across(it);
     let sizes;
     if (scale === 'tiered') {
-      const st = widthFit(items[0]);
-      sizes = items.map((it, i) => (i ? Math.min(st * ratio, widthFit(it)) : st));
+      const st = Math.min(o.D, widthFit(items[0]));
+      sizes = items.map((it, i) => (i ? Math.min(o.T, widthFit(it)) : st));
     } else {
-      const s = Math.min(...items.map(widthFit));
+      const s = Math.min(o.D, ...items.map(widthFit));
       sizes = items.map(() => s);
     }
     const pitch = (it, s) => s * (it.cap * 1.25 + (tilt ? it.w * Math.sin(TILT) * 0.85 : 0.18));
@@ -219,10 +230,10 @@
     data(svg, items, W, H, drift, o) {
       let seq;
       if (o.scale === 'tiered') {
-        const st = Math.min(swayFit(items[0], W), H * 0.42);
-        seq = [{ it: items[0], size: st, mode: 'sway' }, ...items.slice(1).map((it) => ({ it, size: Math.min(st * o.ratio, driftFit(it, W)), mode: 'drift' }))];
+        const st = Math.min(o.D, swayFit(items[0], W), H * 0.42);
+        seq = [{ it: items[0], size: st, mode: 'sway' }, ...items.slice(1).map((it) => ({ it, size: Math.min(o.T, driftFit(it, W)), mode: 'drift' }))];
       } else {
-        const s = Math.min(...items.map((it) => driftFit(it, W)), H / (items.length * PITCH + 0.12));
+        const s = Math.min(o.D, ...items.map((it) => driftFit(it, W)), H / (items.length * PITCH + 0.12));
         seq = items.map((it) => ({ it, size: s, mode: 'drift' }));
       }
       // Every lane once, with the foot's room, must fit.
@@ -234,18 +245,18 @@
     // Both lines glide as single copies, so the long values line can be large.
     stack(svg, items, W, H, drift, o) {
       const vals = items.length > 1 ? item(items.slice(1).map((v) => v.text).join('  ·  '), items[1].mono) : null;
-      const st = Math.min(swayFit(items[0], W), H * (vals ? 0.42 : 0.6));
-      const sv = vals ? (o.scale === 'tiered' ? Math.min(st * o.ratio, swayFit(vals, W)) : Math.min(st, swayFit(vals, W))) : 0;
+      const st = Math.min(o.D, swayFit(items[0], W), H * (vals ? 0.42 : 0.6));
+      const sv = vals ? (o.scale === 'tiered' ? Math.min(o.T, swayFit(vals, W)) : Math.min(st, swayFit(vals, W))) : 0;
       const ts = o.scale === 'tiered' || !vals ? st : sv;
       const seq = vals ? [{ it: items[0], size: ts, mode: 'sway' }, { it: vals, size: sv, mode: 'sway' }] : [{ it: items[0], size: ts, mode: 'sway' }];
       return lanes(svg, seq, W, H, drift);
     },
     rise(svg, items, W, H, drift, o) {
-      const sizes = columnSizes(items, W, H, o.scale, o.ratio, false);
+      const sizes = columnSizes(items, W, H, o.scale, o, false);
       return column(svg, items.map((it, i) => ({ it, size: sizes[i] })), W, H, drift, false).frame;
     },
     cross(svg, items, W, H, drift, o) {
-      const sizes = columnSizes(items, W, H, o.scale, o.ratio, true);
+      const sizes = columnSizes(items, W, H, o.scale, o, true);
       return column(svg, items.map((it, i) => ({ it, size: sizes[i] })), W, H, drift, true).frame;
     },
   };
@@ -283,7 +294,9 @@
       const mono = d.values === 'mono' && !(style === 'data' && scale === 'even') && !(ground === 'wash' && style !== 'rise');
       hero.items = parts.map((p, i) => item(p, i > 0 && mono));
       hero.tempo = Math.max(0, parseFloat(d.tempo) || 1);
-      const o = { scale, ratio: Math.min(0.55, Math.max(0.25, parseFloat(d.ratio) || 0.4)) };
+      // CHANGED (v0.8): the largest type is the system's own: the title at
+      // most Display, the values at most Title, as the page sets them.
+      const o = { scale, D: roleSize('t-display', 56), T: roleSize('t-title', 32) };
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true', focusable: 'false' });
       const type = el('g', { fill: 'currentColor' }, svg);
       const typeFrame = BUILD[style](type, hero.items, W, H, driftSeconds(), o);
