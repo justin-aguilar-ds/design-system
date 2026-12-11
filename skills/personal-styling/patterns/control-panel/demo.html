@@ -83,23 +83,26 @@
             </div>
           </div>
 
-          <div class="control-field">
+          <div class="picker-field">
             <span class="t-mono" id="tool-cp-status-label">Status</span>
-            <div class="chip-row" role="group" aria-labelledby="tool-cp-status-label">
-              <button class="chip t-control" type="button" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Delivered</button>
-              <button class="chip t-control" type="button" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Retrying</button>
-              <button class="chip t-control" type="button" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Failed</button>
+            <div class="picker">
+              <button class="picker-trigger button surface surface--rest surface--pill t-control" type="button"
+                      aria-haspopup="listbox" aria-expanded="false" aria-controls="tool-cp-status-list"
+                      aria-labelledby="tool-cp-status-label tool-cp-status-value">
+                <span class="picker-value" id="tool-cp-status-value">All</span>
+                <svg class="picker-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="picker-menu" hidden>
+                <ul class="picker-list" id="tool-cp-status-list" role="listbox" tabindex="-1" aria-labelledby="tool-cp-status-label">
+                  <li class="picker-option t-control" role="option" aria-selected="true" data-value="all">All</li>
+                  <li class="picker-option t-control" role="option" aria-selected="false" data-value="delivered">Delivered</li>
+                  <li class="picker-option t-control" role="option" aria-selected="false" data-value="retrying">Retrying</li>
+                  <li class="picker-option t-control" role="option" aria-selected="false" data-value="failed">Failed</li>
+                </ul>
+              </div>
             </div>
           </div>
 
-          <div class="slider-field">
-            <label class="t-mono" for="tool-cp-latency">Slower than</label>
-            <span class="slider">
-              <span class="slider-track" aria-hidden="true"><span class="slider-progress"></span></span>
-              <input class="slider-input" id="tool-cp-latency" type="range" min="0" max="2000" step="50" value="200">
-              <output class="slider-value t-mono" for="tool-cp-latency">200</output>
-            </span>
-          </div>
 
         </div>
       </div></div>
@@ -199,23 +202,26 @@
                 </div>
               </div>
 
-              <div class="control-field">
+              <div class="picker-field">
                 <span class="t-mono" id="full-cp-status-label">Status</span>
-                <div class="chip-row" role="group" aria-labelledby="full-cp-status-label">
-                  <button class="chip t-control" type="button" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Delivered</button>
-                  <button class="chip t-control" type="button" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Retrying</button>
-                  <button class="chip t-control" type="button" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Failed</button>
+                <div class="picker">
+                  <button class="picker-trigger button surface surface--rest surface--pill t-control" type="button"
+                          aria-haspopup="listbox" aria-expanded="false" aria-controls="full-cp-status-list"
+                          aria-labelledby="full-cp-status-label full-cp-status-value">
+                    <span class="picker-value" id="full-cp-status-value">All</span>
+                    <svg class="picker-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <div class="picker-menu" hidden>
+                    <ul class="picker-list" id="full-cp-status-list" role="listbox" tabindex="-1" aria-labelledby="full-cp-status-label">
+                      <li class="picker-option t-control" role="option" aria-selected="true" data-value="all">All</li>
+                      <li class="picker-option t-control" role="option" aria-selected="false" data-value="delivered">Delivered</li>
+                      <li class="picker-option t-control" role="option" aria-selected="false" data-value="retrying">Retrying</li>
+                      <li class="picker-option t-control" role="option" aria-selected="false" data-value="failed">Failed</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
 
-              <div class="slider-field">
-                <label class="t-mono" for="full-cp-latency">Slower than</label>
-                <span class="slider">
-                  <span class="slider-track" aria-hidden="true"><span class="slider-progress"></span></span>
-                  <input class="slider-input" id="full-cp-latency" type="range" min="0" max="2000" step="50" value="200">
-                  <output class="slider-value t-mono" for="full-cp-latency">200</output>
-                </span>
-              </div>
 
             </div>
           </div></div>
@@ -285,21 +291,59 @@
           <div class="accordion-panel" id="dock-body" role="region" aria-labelledby="dock-trigger">
             <div class="accordion-content"><div class="accordion-body">
               <div class="control-panel-fields">
-                <div class="control-field">
+                <div class="picker-field">
                   <span class="t-mono" id="dock-view-label">View</span>
-                  <nav class="segmented segmented--list" aria-labelledby="dock-view-label">
-                    <span class="segmented-indicator" aria-hidden="true"></span>
-                    <a class="segmented-option is-active t-control" href="#" aria-current="true">All deliveries</a>
-                    <a class="segmented-option t-control" href="#">Needs attention</a>
-                    <a class="segmented-option t-control" href="#">By endpoint</a>
-                  </nav>
+                  <div class="picker">
+                    <button class="picker-trigger button surface surface--rest surface--pill t-control" type="button"
+                            aria-haspopup="listbox" aria-expanded="false" aria-controls="dock-view-list"
+                            aria-labelledby="dock-view-label dock-view-value">
+                      <span class="picker-value" id="dock-view-value">All deliveries</span>
+                      <svg class="picker-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="picker-menu" hidden>
+                      <ul class="picker-list" id="dock-view-list" role="listbox" tabindex="-1" aria-labelledby="dock-view-label">
+                        <li class="picker-option t-control" role="option" aria-selected="true" data-value="all">All deliveries</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="attention">Needs attention</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="endpoint">By endpoint</li>
+                      </ul>
+                    </div>
+                  </div>
                 </div>
-                <div class="control-field">
+                <div class="picker-field">
+                  <span class="t-mono" id="dock-range-label">Range</span>
+                  <div class="picker">
+                    <button class="picker-trigger button surface surface--rest surface--pill t-control" type="button"
+                            aria-haspopup="listbox" aria-expanded="false" aria-controls="dock-range-list"
+                            aria-labelledby="dock-range-label dock-range-value">
+                      <span class="picker-value" id="dock-range-value">Last 7 days</span>
+                      <svg class="picker-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="picker-menu" hidden>
+                      <ul class="picker-list" id="dock-range-list" role="listbox" tabindex="-1" aria-labelledby="dock-range-label">
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="1d">Today</li>
+                        <li class="picker-option t-control" role="option" aria-selected="true" data-value="7d">Last 7 days</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="30d">Last 30 days</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="picker-field">
                   <span class="t-mono" id="dock-status-label">Status</span>
-                  <div class="chip-row" role="group" aria-labelledby="dock-status-label">
-                    <button class="chip t-control" type="button" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Delivered</button>
-                    <button class="chip t-control" type="button" aria-pressed="true"><span class="chip-dot" aria-hidden="true"></span>Retrying</button>
-                    <button class="chip t-control" type="button" aria-pressed="false"><span class="chip-dot" aria-hidden="true"></span>Failed</button>
+                  <div class="picker">
+                    <button class="picker-trigger button surface surface--rest surface--pill t-control" type="button"
+                            aria-haspopup="listbox" aria-expanded="false" aria-controls="dock-status-list"
+                            aria-labelledby="dock-status-label dock-status-value">
+                      <span class="picker-value" id="dock-status-value">All</span>
+                      <svg class="picker-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="picker-menu" hidden>
+                      <ul class="picker-list" id="dock-status-list" role="listbox" tabindex="-1" aria-labelledby="dock-status-label">
+                        <li class="picker-option t-control" role="option" aria-selected="true" data-value="all">All</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="delivered">Delivered</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="retrying">Retrying</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="failed">Failed</li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>

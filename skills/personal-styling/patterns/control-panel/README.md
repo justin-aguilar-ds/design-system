@@ -2,10 +2,12 @@
 
 The controls of a tool, gathered into one collapsible surface directly under the intro.
 
-Requires: accordion, segmented, picker, chip, slider, button
+Requires: accordion, segmented, picker, button
 
 ## Rules
 
+- **Selects and segmented controls, three to start.** Build a panel from pills of one height (`36px`): a segmented control for two or three choices you want in view, a select for anything longer. Surface the three controls that matter most; more go behind them, not beside them. Every row is then the same height and the panel reads as one even list.
+- **No chip groups unless nothing else will do.** A set of toggles wraps, breaks the control column and changes height with its labels. Pick one from many → a select. Pick one from two or three → segmented. Many at once → a select whose options are checkable, or a switch per option. Use a chip row only when people must see and flip several options at once, and then put it under its label as a wide field.
 - **Second in the page hierarchy.** It sits `24px` under the artifact intro, before the content it changes.
 - **A card when open, a pill when collapsed, morphing between.** Collapsed, the panel is one row — just its heading — so it takes the pill shape of the buttons and pickers inside it. The corner animates with the height, from `--radius-card` (20px) to `--radius-row` (30px, half of `--pill-below`), on the accordion's `--duration-entrance` and `--ease-out`, so the shape changes continuously as it opens and closes.
 - **One accordion item in the one surface style.** The whole heading row is the trigger, the chevron is at the far edge, and collapsing hides the body without removing the heading.
@@ -30,7 +32,7 @@ Requires: accordion, segmented, picker, chip, slider, button
 - **Docking changes where it sits, not what it is.** The same surface, persistent shadow, mono title and pill-to-card corner as the panel above a tool.
 - **Closed, a pill only as wide as its label; open, a `280px` card** (the tooltip's width) that grows upward from the corner. The chevron points up while closed, because that's the way it opens. It opens by default on wide screens; start it closed on phones with `data-closed-below="630"` on the accordion item.
 - **Taller than the screen, it scrolls inside itself.** Fields stack in one column.
-- **On a phone, when the controls change something you need to watch** (a canvas, a preview), the docked panel would cover it. Use the stage and sheet pattern instead (`patterns/stage-sheet/`): opening the controls splits the screen into two surfaces, so the work stays in view.
+- **On a phone, when the controls change something you need to watch** (a canvas, a preview), the docked panel would cover it. Use the stage and sheet pattern instead (`starting-points/stage-sheet/`): opening the controls splits the screen into two surfaces, so the work stays in view.
 - **If the page has a large button or a bottom slot**, which sit at the bottom edge on phones, the panel rises `16px` above it.
 - **A contents list is a segmented list** (`.segmented--list`) inside a docked panel: one section is current at a time, so it takes the gliding fill, not an ink change.
 - Keep the content clear of the corner where it matters: the open card covers the bottom right of whatever scrolls under it.
@@ -41,6 +43,11 @@ Requires: accordion, segmented, picker, chip, slider, button
 - Swap the fields for the tool's own. Each needs a unique `id` and a label wired to its control (`aria-labelledby`, or `for` on a `<label>`).
 - Wrap a segmented control or chip row in `.control-field`: the label first, the control second. The picker and slider bring their own field wrappers (`.picker-field`, `.slider-field`). A slider is its label, then `.slider` with the `<output>` inside it, so the value is a tooltip.
 - Load the CSS and JS of every component inside it, plus `accordion.js`.
+
+## Changes in v0.16.0
+
+- Panels start from three controls, all selects or segmented controls, so every row is 36px. The example and demos drop their chip rows and sliders.
+- Chip groups only when nothing else will do.
 
 ## Changes in v0.15.0
 

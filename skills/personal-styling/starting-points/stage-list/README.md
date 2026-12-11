@@ -51,6 +51,10 @@ If the second surface holds both, it is a stage and list, and the controls go on
 - Tune it with `--list-w` (the wide column, `320px`), `--list-h` (the phone list's height, `52cqh`) and `--list-gap` (`8px`) on `.stage-list`.
 - The pattern sizes itself from its own width, not the window's (a container query), so it also works inside a framed demo.
 
+## Changes in v0.7.1
+
+- Moved to `starting-points/`: it is a whole screen, a place to start a tool, not a piece of one.
+
 ## Changes in v0.7.0
 
 - The example no longer uses the expressive hero, which has left the system.

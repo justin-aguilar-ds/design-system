@@ -1,5 +1,5 @@
 /* ============================================================
-   Personal styling tokens — v0.29
+   Personal styling tokens — v0.29.1
    Extracted from a personal portfolio site, then deliberately tightened.
    Drop this block in verbatim, then build with the tokens.
    Divergences from the source are marked CHANGED / NEW.
@@ -87,7 +87,7 @@ img, video, svg { display: block; max-width: 100%; }
      colour on the ground, never a data series, never decoration. If two
      things are accented at once, the rule is already broken. */
   /* NEW (v0.13): GROUND — what shows between two surfaces when a screen
-     splits (patterns/stage-sheet/): the opposite of the page, black in
+     splits (starting-points/stage-sheet/): the opposite of the page, black in
      light, white in dark. It is the text colour, so it flips with it. */
   --color-ground: var(--color-text);
 

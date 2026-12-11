@@ -1,0 +1,14 @@
+/* personal-styling · tool · v0.1.0 */
+
+/* A tool, top to bottom: the intro, the control panel 24 under it, the
+   content the controls change 24 under that. Layout only: everything
+   inside comes from its own pattern or component. */
+.tool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  min-width: 0;
+}
+/* The table scrolls inside its wrap; it never widens the tool. */
+.tool > * { min-width: 0; }

@@ -13,7 +13,7 @@ From a bet tracker, where the stage held three views of the same bets and the wa
 - **Ink only.** Secondary at rest, full ink on hover and press, on `--duration-fast` and plain `ease`.
 - **The words drop, swap and rise.** When the view changes, both labels drop `16px` and fade, change while hidden, and rise back — the same move as the carousel's caption (`.swap` in `tokens.css`).
 - **At an end, the link holds its place.** If the views don't loop, the link past the last one is hidden but keeps its space, so the other doesn't jump.
-- **On the stage's edge.** At the stage's top, either side of its figure, or at its foot. It folds away with the stage's top row when a list opens beside it (see `patterns/stage-list/`).
+- **On the stage's edge.** At the stage's top, either side of its figure, or at its foot. It folds away with the stage's top row when a list opens beside it (see `starting-points/stage-list/`).
 - **Swipe and arrow keys still work.** The links are for reaching and reading; the carousel keeps its own gestures.
 
 ## Use

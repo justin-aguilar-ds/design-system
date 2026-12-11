@@ -20,7 +20,7 @@ From building a typography tool on a phone: the docked control panel covered the
 - **The heading is the handle.** Drag it to resize the split: both surfaces follow the finger 1:1. Let go and it snaps to 40%, 55% or 75% of the screen; a flick up jumps to the next height. Dragging below about a quarter of the screen, or flicking down, closes it. A tap closes it too. The sheet's contents scroll inside it.
 - **Wide screens keep the docked corner.** Above `630px` the stage keeps the whole page and the sheet opens as the docked control panel does: a `280px` card in the bottom-right corner, on the same move.
 
-- **When the second surface holds records, not controls** — a list you pick into from the stage — it is the stage and list (`patterns/stage-list/`): the page's own ground, a fixed height, and a thumb button in place of the handle.
+- **When the second surface holds records, not controls** — a list you pick into from the stage — it is the stage and list (`starting-points/stage-list/`): the page's own ground, a fixed height, and a thumb button in place of the handle.
 
 - **The ground is black by default, or the page's grey.** Black says a tool has taken the screen over, for a mode you enter: a type toy, an editor. `data-ground="page"` puts the two surfaces on the stage grey instead, for a tool that is a page's everyday screen. On the grey they separate by the grey between them and a hairline each: no shadow, never a dark scrim.
 
@@ -38,6 +38,10 @@ From building a typography tool on a phone: the docked control panel covered the
 
 - The stage takes the page colour, so it always stands out from the ground: a white stage on black in light, a black stage on white in dark. Content that paints its own background (a poster canvas set to white, say) can match the ground in dark mode, and then the stage's edge disappears and only the sheet shows the split. Undecided: give the stage a hairline when its content matches the ground, or accept it.
 
+
+## Changes in v0.10.1
+
+- Moved to `starting-points/`: it is a whole screen, a place to start a tool, not a piece of one.
 
 ## Changes in v0.10.0
 

@@ -184,6 +184,7 @@ When two pieces of text need a hierarchy, take a pairing from `patterns/type-pai
 ## Controls: heights and insets
 
 - **Every control is 36px, so any control can sit beside any other.** The button (either type), segmented control, picker, input, stepper, chip, icon button and the intro's info button all take `--height-control`, set as a height rather than left to padding plus line height. A large icon button and a collapsed panel are `--height-row`, 50px. **Whatever sits at the bottom of the screen is 64px** (`--height-slot`): the page nav (`.segmented--large`), the large button, a large select and a phone sheet's closed pill, all in the one bottom slot (see `patterns/bottom-slot/`). **The small controls draw smaller inside that row, as one family.** A slider's track, a switch's track, a timeline's track and a checkbox's or radio's mark are all `16px`; the slider's, the switch's and the timeline's thumb are all `12px`, `2px` inside the track — one vocabulary for anything that reads as progress or position; each still sits in a `36px` row. Heights can differ between a pill and a track; they never differ between two tracks. **A small control ends its row, on the right, wherever it can:** a switch, a checkbox, a radio or a stepper sits at the right end of its line — the label leads, the control closes it — in a panel, a sheet, a list row and on its own. Put a group in `.field-row`: it wraps, keeps `16px` between controls, and lines them up along the bottom.
+- **Chip groups only when nothing else will do.** A row of toggles wraps, changes height with its words and breaks the lines every other control keeps; a few of them turn a panel ragged. Reach for a select (one from many) or a segmented control (one from two or three) first, a switch for one on/off. A chip row is right only when people must see and flip several options at once, and then it goes under its label across the full width. A control panel starts from three controls, all selects or segmented controls (see `patterns/control-panel/`).
 - **Every control is spaced inside by three distances.** A label sits `--inset-control` (16) from a 36px control's edge and `--inset-slot` (24) from a 64px one's, whether it's on the surface or in a fill. A fill sits `--inset-fill` (4) inside its frame at both sizes: a segment's fill, a menu's options. A chevron, arrow, check or dot sits `--gap-mark` (8) from its label. A label inside a fill pads by edge − fill, so a segment's label lines up with a button's beside it and a menu's options line up under the trigger. A control that hugs its label keeps these exact; never stretch a control so its chevron drifts to the far edge — except a control set to the full width of its column (a full-width panel field), where the chevron sits at the far end by design.
 
 ## Icons
@@ -216,7 +217,7 @@ When two pieces of text need a hierarchy, take a pairing from `patterns/type-pai
   - `--container-read` (720px), centred — a page someone reads or scans down one column: paragraphs, a list of short rows.
   - Full width inside the `24px` inset, capped at `--container` (1280px) and centred — a statement that should stay on one line, media at its size, and every tool.
   - Never content that looks centred but isn't constrained, or a wide table floating in an unconstrained frame. Pick one and hold it; never let a container drift between the two.
-- **A page scrolls; its first screen is composed.** The title, the hero and the room are arranged to fill the first screen, then the rest of the page follows at the gap. The only fixed things are the bottom slot (`patterns/bottom-slot/`), a docked control panel, and a stage and sheet, which is the one layout that fills the viewport (`patterns/stage-sheet/`).
+- **A page scrolls; its first screen is composed.** The title, the hero and the room are arranged to fill the first screen, then the rest of the page follows at the gap. The only fixed things are the bottom slot (`patterns/bottom-slot/`), a docked control panel, and a stage and sheet, which is the one layout that fills the viewport (`starting-points/stage-sheet/`).
 - **One breakpoint: `630px`.** Don't build a four-tier responsive system.
 - Every grid and flex item that can hold a chart, a table or a long string needs `min-width: 0`, or its content will widen the column instead of scrolling inside it.
 - A floating detail card over a canvas (a map, a diagram) is `position: absolute` within a positioned parent, `max-height: calc(100% - 48px)`, with its own `overflow-y: auto`.
@@ -318,7 +319,7 @@ rules.
 | Component | Reach for it when | Folder |
 |---|---|---|
 | Button | an action needs a control — the pill, the large pill for a screen's main action, or the quiet text treatment for infrequent actions | `components/button/` |
-| Toggle chip | several filters can be on at once | `components/chip/` |
+| Toggle chip | several filters must be seen and flipped at once — and a select or segmented control won't do | `components/chip/` |
 | Range slider | a continuous value, set by drag or keyboard | `components/slider/` |
 | Segmented control | one choice out of a few, always visible — a view switch, a denominator, the page nav | `components/segmented/` |
 | Tooltip | a detail worth having but not worth printing — inline, dropped on click, or announced by the cursor pill | `components/tooltip/` |
@@ -341,13 +342,23 @@ rules.
 | Takeover | one thing opened over everything — a record's detail — opaque, the way back under the thumb on a phone and an X top right on a wide screen | `components/takeover/` |
 | Stage navigation | a stage holds several views — links that name the view each goes to | `components/stage-nav/` |
 
+### Starting points
+
+A starting point is a whole screen: patterns and components already arranged into one kind of tool. Pick the one that fits, copy it with everything it requires, then swap in the tool's own content. They live in `starting-points/`, in the same shape as patterns.
+
+| Starting point | Reach for it when | Folder |
+|---|---|---|
+| Tool | records you filter and read — the intro, a control panel of three selects or segmented controls, and a table | `starting-points/tool/` |
+| Stage and sheet | a phone tool whose controls change something you need to watch — the controls split the screen instead of covering it | `starting-points/stage-sheet/` |
+| Stage and list | a view and the records behind it — pick on the stage, read in a list that rises beside it, with one thumb button to open, close and go back | `starting-points/stage-list/` |
+
 ### Patterns
 
 A pattern arranges components into a piece of a page: the answer to "how does this page open?" rather than "how do I build this control?". The test is whether it contains other components. Patterns live in `patterns/`, in the same shape as components, and each README starts with the components it needs (`Requires: …`) — copy those too.
 
 Patterns add layout and nothing else. Every colour, type style and surface inside one comes from the tokens and the components; a pattern that sets its own type is forking the system.
 
-For a tool, reach for the patterns first, then fill them with components.
+For a tool, reach for a starting point first (above), then the patterns, then fill them with components.
 
 | Pattern | Reach for it when | Folder |
 |---|---|---|
@@ -356,8 +367,6 @@ For a tool, reach for the patterns first, then fill them with components.
 | Type pairs | two pieces of text need a hierarchy — a title and a line, a number and its name, a page's opening | `patterns/type-pairs/` |
 | Carousel | one piece of content at a time — projects, photos, videos — each with a caption | `patterns/carousel/` |
 | Bottom slot | something pinned to the bottom of the screen — the page nav, the main action, or the nav docked beside one action or one select | `patterns/bottom-slot/` |
-| Stage and sheet | a phone tool whose controls change something you need to watch — the controls split the screen instead of covering it | `patterns/stage-sheet/` |
-| Stage and list | a view and the records behind it — pick on the stage, read in a list that rises beside it, with one thumb button to open, close and go back | `patterns/stage-list/` |
 
 The sections below cover components not yet in the library. When one is
 built, its section moves into that component's `README.md` and it joins the

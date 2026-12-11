@@ -44,7 +44,7 @@ function forceStates(css) {
 // inline code — `components/table/` — becomes a link to that page.
 const pageNames = new Set();
 const codeSpan = (code) => {
-  const page = code.match(/^(?:components|patterns)\/([a-z-]+)\/$/);
+  const page = code.match(/^(?:components|patterns|starting-points)\/([a-z-]+)\/$/);
   return page && pageNames.has(page[1])
     ? `<a class="prose-link" href="${page[1]}.html"><code>${code}</code></a>`
     : `<code>${code}</code>`;
@@ -151,7 +151,8 @@ const collect = (tier) => {
 };
 const components = collect('components');
 const patterns = collect('patterns');
-const all = [...components, ...patterns];
+const starts = collect('starting-points');
+const all = [...components, ...patterns, ...starts];
 all.forEach((c) => pageNames.add(c.name));
 const titleOf = Object.fromEntries(all.map((c) => [c.name, c.title]));
 
@@ -249,7 +250,8 @@ const section = (heading, content) => `<section class="site-section"><h2 class="
 // Library, the home page: the system recomposing from a page to a tool as
 // the hero, then the patterns and components, then what's built with them.
 // Agents read SKILL.md and the READMEs; this page is for seeing it at work.
-const libraryBody = read(join(root, 'site/library.html')).replace('<!-- LISTS -->', `${section('Patterns', list(patterns))}
+const libraryBody = read(join(root, 'site/library.html')).replace('<!-- LISTS -->', `${section('Starting points', list(starts))}
+${section('Patterns', list(patterns))}
 ${section('Components', list(components))}`);
 writeFileSync(join(out, 'index.html'), page('Personal styling', `
 ${intro('Library', 'Personal styling: a house style for personal software, and the library that builds it. Every pattern and component here is rendered from the files the skill ships.')}
@@ -299,7 +301,7 @@ ${intro('Rules', 'The full skill, as an agent reads it: foundations, the indexes
 // A pattern is page-sized, so it renders on the page between dividers
 // rather than inside a demo surface — a control panel in a card in a card
 // would be the defect the rules warn about.
-const stage = (c, html) => (c.tier === 'patterns'
+const stage = (c, html) => (c.tier !== 'components'
   ? `<div class="pattern-stage">${html}</div>`
   : `<div class="surface demo">${html}</div>`);
 // A page's hero is laid out like media: the stage at the column's full
@@ -307,7 +309,7 @@ const stage = (c, html) => (c.tier === 'patterns'
 // 48 below. Wide pieces (a table, a chart, a pattern) fill the stage inside
 // its padding; framed patterns (stage and sheet, bottom slot) sit on it in
 // their phone frame.
-const hero = (c, html) => `<div class="hero-stage">${c.tier === 'patterns' ? `<div class="pattern-stage">${html}</div>` : html}</div>`;
+const hero = (c, html) => `<div class="hero-stage">${c.tier !== 'components' ? `<div class="pattern-stage">${html}</div>` : html}</div>`;
 
 for (const c of all) {
   const sources = [[`${c.name}.html`, c.html], [`${c.name}.css`, c.css], [`${c.name}.js`, c.js]].filter(([, src]) => src);
@@ -321,4 +323,4 @@ ${rest ? section('Guidance', `<div class="prose">${markdown(rest)}</div>`) : ''}
 ${section('Source', `<div class="accordion">${sources.map(([name, src], i) => accordionItem(`source-${i}`, name, `<pre class="surface code"><code>${escapeHtml(src)}</code></pre>`)).join('')}</div>`)}`));
 }
 
-console.log(`build: ${components.length} components, ${patterns.length} patterns → ${out}`);
+console.log(`build: ${components.length} components, ${patterns.length} patterns, ${starts.length} starting points → ${out}`);

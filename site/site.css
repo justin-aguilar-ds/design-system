@@ -77,6 +77,7 @@ body { min-height: 100vh; }
    (a table, a chart, an accordion) sits on the page instead. */
 .hero-stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a wide table scrolls; it never widens the stage */
   place-items: center;
   /* As large as a media hero, at the page's own width (so nothing jumps
      between pages): 60% of the screen's height; taller pieces make it

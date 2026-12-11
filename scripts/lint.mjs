@@ -69,8 +69,10 @@ const folders = (tier) => {
 };
 const components = folders('components');
 const patterns = folders('patterns');
+const starts = folders('starting-points');
 
-for (const [tier, names] of [['components', components], ['patterns', patterns]]) {
+for (const [tier, names] of [['components', components], ['patterns', patterns], ['starting-points', starts]]) {
+    const layout = tier !== 'components';
   for (const name of names) {
     const dir = join(skill, tier, name);
     for (const required of ['README.md', `${name}.html`, `${name}.css`]) {
@@ -78,14 +80,14 @@ for (const [tier, names] of [['components', components], ['patterns', patterns]]
     }
     const shipped = readdirSync(dir).filter((f) => f.startsWith(`${name}.`)).map((f) => join(dir, f));
     lintHeaders(dir, name, shipped);
-    shipped.filter((f) => extname(f) === '.css').forEach((f) => lintCss(f, { pattern: tier === 'patterns' }));
-    if (!skillText.includes(`${tier}/${name}/`)) report(join(skill, 'SKILL.md'), 0, `${tier.slice(0, -1)} "${name}" is missing from the index`);
+    shipped.filter((f) => extname(f) === '.css').forEach((f) => lintCss(f, { pattern: layout }));
+    if (!skillText.includes(`${tier}/${name}/`)) report(join(skill, 'SKILL.md'), 0, `${tier}/${name} is missing from the index`);
 
-    // A pattern names the components it's built from, and they must exist.
-    if (tier === 'patterns' && existsSync(join(dir, 'README.md'))) {
+    // A pattern or starting point names what it's built from, and that must exist.
+    if (layout && existsSync(join(dir, 'README.md'))) {
       const requires = readFileSync(join(dir, 'README.md'), 'utf8').match(/^Requires: (.+)$/m);
       if (!requires) report(join(dir, 'README.md'), 0, 'missing a "Requires: …" line');
-      else requires[1].split(',').map((s) => s.trim()).filter((c) => c !== 'none' && !components.includes(c))
+      else requires[1].split(',').map((s) => s.trim()).filter((c) => c !== 'none' && !components.includes(c) && !(tier === 'starting-points' && patterns.includes(c)))
         .forEach((c) => report(join(dir, 'README.md'), 0, `requires unknown component "${c}"`));
     }
   }
@@ -98,4 +100,4 @@ if (problems.length) {
   console.error(`\n${problems.length} problem${problems.length === 1 ? '' : 's'}`);
   process.exit(1);
 }
-console.log(`lint: ${components.length} components, ${patterns.length} patterns clean`);
+console.log(`lint: ${components.length} components, ${patterns.length} patterns, ${starts.length} starting points clean`);
