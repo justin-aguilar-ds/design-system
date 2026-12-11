@@ -91,7 +91,12 @@ body { min-height: 100vh; }
 /* A wide piece fills the stage inside its padding. */
 .hero-stage > :is(.table-wrap, .line-chart, .accordion, .sortable, .pattern-stage) { width: 100%; }
 /* A pattern on the stage loses its page dividers; framed ones keep their phone frame. */
-.hero-stage > .pattern-stage:not(:has(> .stage-sheet, > .bottom-slot)) { padding: 0; border: 0; }
+.hero-stage > .pattern-stage:not(:has(> .stage-sheet, > .stage-list, > .bottom-slot)) { padding: 0; border: 0; }
+/* A whole tool needs room around it on the stage, even if the stage grows:
+   24 more above and below on a phone (its width is already spoken for),
+   48 more all round from 630. */
+.hero-stage > .pattern-stage:has(> .tool) { padding: var(--space-24) 0; }
+@media (min-width: 630px) { .hero-stage > .pattern-stage:has(> .tool) { padding: var(--space-48); } }
 .hero-stage > :is(.slider-field, .input-field, .picker-field, .input-wrap) { width: min(100%, calc(var(--space-48) * 8)); }
 
 /* Space: the five steps drawn as bars, and the room as what's left. */
@@ -214,6 +219,14 @@ body { min-height: 100vh; }
   padding: 0;
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-card);
+}
+/* The stage and list's stage is the same grey as the hero stage, so its
+   frame takes a bezel in the page colour and the rest shadow: the screen
+   reads as a screen, separate from the grey around it. */
+.pattern-stage:has(> .stage-list),
+.stage-list-frame {
+  border: var(--space-8) solid var(--color-bg);
+  box-shadow: var(--shadow-rest);
 }
 /* The bottom slot is pinned to the screen, so in the sandbox each one
    plays in a short phone-width frame, made its screen the same way. */
