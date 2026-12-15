@@ -99,7 +99,7 @@ body { min-height: 100vh; }
 @media (min-width: 630px) { .hero-stage > .pattern-stage:has(> .tool) { padding: var(--space-48); } }
 .hero-stage > :is(.slider-field, .input-field, .picker-field, .input-wrap) { width: min(100%, calc(var(--space-48) * 8)); }
 
-/* Space: the five steps drawn as bars, and the room as what's left. */
+/* Space: the six steps drawn as bars, and the room as what's left. */
 .space-scale { list-style: none; padding: 0; }
 .space-name { display: flex; align-items: center; gap: var(--space-16); }
 .space-bar { display: block; flex: none; height: var(--space-8); background: var(--color-text); border-radius: var(--radius-pill); }
@@ -247,6 +247,8 @@ body { min-height: 100vh; }
 /* Room under an open intro description. */
 .pattern-demo-room { min-height: 96px; }
 .pattern-demo .tool-stack { display: flex; flex-direction: column; gap: var(--space-24); }
+/* A wide table inside a demo scrolls in its wrap; it never widens the page. */
+.pattern-demo > *, .pattern-demo .tool-stack > * { min-width: 0; }
 
 /* Source files sit in an accordion, closed: the code is there when wanted. */
 .site-section .accordion-body .code { margin: 0; }

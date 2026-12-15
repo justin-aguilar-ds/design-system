@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const skill = join(root, 'skills/personal-styling');
 
-const SPACE_STEPS = new Set([0, 4, 8, 16, 24, 48]);
+const SPACE_STEPS = new Set([0, 4, 8, 16, 24, 48, 64]);
 const RADII = /^(0|20px|999px|50%|var\(--radius-[a-z]+\))$/;
 const WEIGHTS = new Set(['500', '600', 'inherit']);
 
@@ -38,7 +38,7 @@ function lintCss(file, { pattern = false } = {}) {
     const space = line.match(/\b(padding|margin|gap|row-gap|column-gap)(-[a-z]+)?\s*:\s*([^;]+)/);
     if (space && !space[3].includes('calc(')) {
       for (const [, px] of space[3].matchAll(/(-?\d*\.?\d+)px/g)) {
-        if (!SPACE_STEPS.has(Math.abs(Number(px)))) report(file, n, `${px}px is off the 4 / 8 / 16 / 24 / 48 scale`);
+        if (!SPACE_STEPS.has(Math.abs(Number(px)))) report(file, n, `${px}px is off the 4 / 8 / 16 / 24 / 48 / 64 scale`);
       }
     }
 

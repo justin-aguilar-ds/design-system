@@ -1,4 +1,4 @@
-/* personal-styling · line-chart · v0.11.0 */
+/* personal-styling · line-chart · v0.12.0 */
 
 // Draws a .line-chart from the JSON inside it:
 //   { "x": ["Wk 1", …], "series": [{ "name": "Ana", "values": [2, 5, …] }, …] }
@@ -202,15 +202,20 @@ document.querySelectorAll('.line-chart').forEach((fig) => {
       }
       placed.forEach((b) => { el('text', { x: x(b.i), y: H - 2, 'text-anchor': b.anchor }, svg).textContent = xs[b.i]; });
     }
+    // NEW (v0.12): a series with "id": 1–12 takes that identity hue (see
+    // Identity in SKILL.md): its fill while quiet, its ink in focus.
     series.forEach((s) => {
-      el('path', { class: 'line-chart-series', d: lineChartPath(s.values.map((v, i) => [x(i), y(v)]), opt('curve', 'rounded') === 'rounded'), 'data-name': s.name }, svg);
+      el('path', { class: `line-chart-series${idClass(s)}`, d: lineChartPath(s.values.map((v, i) => [x(i), y(v)]), opt('curve', 'rounded') === 'rounded'), 'data-name': s.name }, svg);
     });
     el('circle', { class: 'line-chart-end', r: 3 }, svg);
     el('circle', { class: 'line-chart-point', r: 4 }, svg);
     legend.hidden = opt('legend', 'names') === 'off';
-    legend.innerHTML = series.map((s) => `<li><button type="button" class="t-mono" data-name="${s.name}"><span class="line-chart-dot" aria-hidden="true"></span>${s.name}</button></li>`).join('');
+    legend.innerHTML = series.map((s) => `<li><button type="button" class="t-mono${idClass(s)}" data-name="${s.name}"><span class="line-chart-dot" aria-hidden="true"></span>${s.name}</button></li>`).join('');
     restyle();
   }
+
+  // The point and the end dot follow the line they're on.
+  function idClass(s) { const id = Number(s && s.id); return id >= 1 && id <= 12 ? ` has-id id-${id}` : ''; }
 
   // Focus changes restyle rather than redraw, so lines fade instead of jumping.
   function restyle() {
@@ -222,6 +227,8 @@ document.querySelectorAll('.line-chart').forEach((fig) => {
       p.classList.toggle('is-focus', me);
       if (me) svg.insertBefore(p, end);   // the focus draws on top
     });
+    end.setAttribute('class', `line-chart-end${idClass(s)}`);
+    svg.querySelector('.line-chart-point').setAttribute('class', `line-chart-point${idClass(s)}`);
     end.setAttribute('cx', geo.x(n - 1));
     end.setAttribute('cy', geo.y(s.values[n - 1]));
     legend.querySelectorAll('button').forEach((b) => b.classList.toggle('is-focus', b.dataset.name === s.name));

@@ -14,6 +14,8 @@ From the source site's nav pill, which switched between its two top-level pages.
 - **Metrics follow the button.** The default control is exactly the height of a pill in the same type — 36px (`--height-control`) with either type. `.segmented--large` is the bottom-slot size, `--height-slot` (64px), for the page nav and anything beside it at the bottom. A label sits as far from the frame's edge as a button's label from its own (`16px` at 36, `24px` at 64): the fill is `4px` in and the option pads the rest.
 - Two to four options. Past four, use a select.
 
+- **Page nav: the route decides, the click navigates.** The current option is marked from the page's address when the page loads (or the route changes, in an app with one), never from a tap event, so the fill can never disagree with the view showing. Each option is a plain link that navigates on click by itself: nothing waits on the segmented control's script to move. The fill is the only mark of the current page, and it must be unmistakable at a glance.
+
 ## Use
 
 - **In-page switch:** `<button>` options with `aria-pressed`, in a `role="group"` with an `aria-label`. `segmented.js` switches in place and fires a bubbling `segmented-change` event with `detail.value`.
@@ -21,6 +23,10 @@ From the source site's nav pill, which switched between its two top-level pages.
 - **List:** `.segmented--list` stacks the options down a column, on the page with no frame — a contents list, a list of views. Options rest at secondary ink rather than 30% (a long list at 30% can't be read), the fill is a pill, and it glides on `--duration-base` because a list is dense. Move the selection from script by dispatching `segmented-set` on the control with `{ detail: { option } }`.
 - **Gliding across pages:** add `view-transition-name: segmented-indicator` to the indicator and `@view-transition { navigation: auto; }` to both pages, and the fill glides from one page's option to the next.
 - Type: `.t-control` in-page, `.t-label` in the nav.
+
+## Changes in v0.8.0
+
+- Page nav: the current option comes from the route, never from a tap; options are plain links that navigate on their own.
 
 ## Changes in v0.7.0
 

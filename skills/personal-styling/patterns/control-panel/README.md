@@ -24,6 +24,27 @@ Requires: accordion, segmented, picker, button
 - **Two field styles.** Inline (the default): the label left, the control right at the max width — for a narrow panel, a docked one, a sheet, a phone, and three across on a wide screen. `.control-panel--full`: the label above, the control the full width of its column — segments share it equally, a select runs edge to edge with its chevron at the far end — for a wide panel whose controls should line up as columns. One style per panel.
 - **Only controls go in.** A table or chart the controls change goes under or beside the panel, on the page. A contents list counts: it's a control that moves you through the page.
 
+## Placements
+
+Three, by how the panel meets the content:
+
+| The panel | Sits | For |
+|---|---|---|
+| Above (the default) | `24` under the intro, before the content | a tool you set up, then read: the controls and the content are both in view on a wide screen |
+| Docked (`.control-panel--docked`) | floating in the bottom-right corner | controls that stay in use while the content scrolls, a long page's contents |
+| Slotted (`.control-panel--slot`) | as the bottom slot's one thing | a tool read on a phone, three controls or fewer, that must never push the content down |
+
+- **Docked and slotted overlay; they never push the content down.** Both float over the page and hug their content rather than stretching full width. Only the panel above the content takes room in the page.
+
+## Slotted
+
+`.control-panel--slot` puts the panel in the bottom slot (`patterns/bottom-slot/`), as its one thing.
+
+- **Closed, a 64px pill** like everything else in the slot, its title in Label (as the large button's is) with the chevron pointing up, the way it opens.
+- **Open, a `280px` card that grows upward over the content**, the heading row still 64px at its top. The fields are a stacked list: each label above its control, the control the card's width, divided like every panel.
+- **Its menus open upward and overflow the card** (`data-side="above"` on each picker). Once the card has settled, nothing clips them.
+- **Three controls or fewer**, selects and segmented controls. A tool with more puts its panel above the content.
+
 ## Docked
 
 `.control-panel--docked` docks the panel to the bottom-right corner instead of putting it above the content. Use it when the controls stay in use while the content scrolls, or for a long page's contents list.
@@ -43,6 +64,11 @@ Requires: accordion, segmented, picker, button
 - Swap the fields for the tool's own. Each needs a unique `id` and a label wired to its control (`aria-labelledby`, or `for` on a `<label>`).
 - Wrap a segmented control or chip row in `.control-field`: the label first, the control second. The picker and slider bring their own field wrappers (`.picker-field`, `.slider-field`). A slider is its label, then `.slider` with the `<output>` inside it, so the value is a tooltip.
 - Load the CSS and JS of every component inside it, plus `accordion.js`.
+
+## Changes in v0.17.0
+
+- A third placement: `.control-panel--slot`, the panel as the bottom slot's one thing — a 64px pill that opens upward over the content as a stacked list, its menus unclipped.
+- Docked and slotted panels overlay the content; only the panel above it takes room.
 
 ## Changes in v0.16.0
 

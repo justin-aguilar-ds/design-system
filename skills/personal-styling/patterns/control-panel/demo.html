@@ -356,4 +356,79 @@
       <button class="button button--large surface surface--rest surface--pill t-label" type="button">Export deliveries</button>
     </div>
   </div>
+  <div class="pattern-demo">
+    <p class="t-caption">In the slot — a 64px pill on a phone that opens upward over the content, never pushing it down</p>
+    <div class="bottom-slot-frame" style="height: 560px;">
+      <ul class="list-rows" aria-label="Deliveries" style="padding: var(--space-24);">
+        <li><button type="button" class="list-row"><span class="list-row-body"><span class="list-row-name t-label">DLV-20931</span><span class="list-row-value t-label">182 ms</span><span class="list-row-sub t-body">api.acme.dev/hooks</span></span></button></li>
+        <li><button type="button" class="list-row"><span class="list-row-body"><span class="list-row-name t-label">DLV-20930</span><span class="list-row-value t-label">4,210 ms</span><span class="list-row-sub t-body">hooks.northwind.io</span></span></button></li>
+        <li><button type="button" class="list-row"><span class="list-row-body"><span class="list-row-name t-label">DLV-20929</span><span class="list-row-value t-label">–</span><span class="list-row-sub t-body">ingest.globex.com</span></span></button></li>
+        <li><button type="button" class="list-row"><span class="list-row-body"><span class="list-row-name t-label">DLV-20928</span><span class="list-row-value t-label">164 ms</span><span class="list-row-sub t-body">api.acme.dev/hooks</span></span></button></li>
+        <li><button type="button" class="list-row"><span class="list-row-body"><span class="list-row-name t-label">DLV-20927</span><span class="list-row-value t-label">201 ms</span><span class="list-row-sub t-body">hooks.northwind.io</span></span></button></li>
+      </ul>
+      <div class="bottom-slot">
+        <section class="control-panel control-panel--slot surface accordion" aria-label="Filters">
+          <div class="accordion-item is-open">
+            <h2 class="accordion-heading">
+              <button class="accordion-trigger" type="button" id="slot-trigger" aria-expanded="true" aria-controls="slot-body">
+                <span class="t-label">Filters</span>
+                <svg class="accordion-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </h2>
+            <div class="accordion-panel" id="slot-body" role="region" aria-labelledby="slot-trigger">
+              <div class="accordion-content"><div class="accordion-body">
+              <div class="control-panel-fields">
+                <div class="control-field">
+                  <span class="t-mono" id="slot-view-label">View</span>
+                  <div class="segmented" role="group" aria-labelledby="slot-view-label">
+                    <span class="segmented-indicator" aria-hidden="true"></span>
+                    <button class="segmented-option is-active t-control" type="button" aria-pressed="true">Deliveries</button>
+                    <button class="segmented-option t-control" type="button" aria-pressed="false">Endpoints</button>
+                  </div>
+                </div>
+                <div class="picker-field">
+                  <span class="t-mono" id="slot-range-label">Range</span>
+                  <div class="picker" data-side="above">
+                    <button class="picker-trigger button surface surface--rest surface--pill t-control" type="button"
+                            aria-haspopup="listbox" aria-expanded="false" aria-controls="slot-range-list"
+                            aria-labelledby="slot-range-label slot-range-value">
+                      <span class="picker-value" id="slot-range-value">Last 7 days</span>
+                      <svg class="picker-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="picker-menu" hidden>
+                      <ul class="picker-list" id="slot-range-list" role="listbox" tabindex="-1" aria-labelledby="slot-range-label">
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="1d">Today</li>
+                        <li class="picker-option t-control" role="option" aria-selected="true" data-value="7d">Last 7 days</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="30d">Last 30 days</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="picker-field">
+                  <span class="t-mono" id="slot-status-label">Status</span>
+                  <div class="picker" data-side="above">
+                    <button class="picker-trigger button surface surface--rest surface--pill t-control" type="button"
+                            aria-haspopup="listbox" aria-expanded="false" aria-controls="slot-status-list"
+                            aria-labelledby="slot-status-label slot-status-value">
+                      <span class="picker-value" id="slot-status-value">All</span>
+                      <svg class="picker-chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <div class="picker-menu" hidden>
+                      <ul class="picker-list" id="slot-status-list" role="listbox" tabindex="-1" aria-labelledby="slot-status-label">
+                        <li class="picker-option t-control" role="option" aria-selected="true" data-value="all">All</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="delivered">Delivered</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="retrying">Retrying</li>
+                        <li class="picker-option t-control" role="option" aria-selected="false" data-value="failed">Failed</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 </div>

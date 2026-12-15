@@ -11,6 +11,8 @@ Series over time, for seeing one against the rest: a quiet bundle of grey lines,
 - **Guides are dotted, and few.** At most five, on round steps (`data-density="more"` for about eight), as 1.5px dots 4px apart in `--color-hairline-strong`: reference, not data. `data-guides="base"` for a baseline only, `"none"` for a bare chart. No vertical guides, no axis lines.
 - **The values come from a tooltip at the point.** Nearing a line previews it and grows a tooltip from the nearest point, in the tooltip component's style: name, X, value (and rank, with `data-rank="on"`). A small dot in the line's own ink, ringed by the ground, marks the point. It stays as long as the pointer is over the chart: away from every line it keeps to the line it's on, or the line in focus. No crosshair, no scrub line, and the accent never marks the point.
 - **Click or tap a line, or a name, to make it the focus.** The rest stay grey.
+- **Named people take their identity hue.** When the series are people the reader follows across views, give each series `"id": 1`–`12` (see Identity in SKILL.md): quiet lines draw in their hue's fill, the focus in its ink, one step heavier and on top, and the end dot, the point and the legend dot take the ink. The same person keeps the same id on every chart and avatar. Records with no identity to keep stay grey.
+- **Keep the table's order.** A chart beside a table of the same series lists them in the table's order, legend included, never re-sorted (see Data beside data in SKILL.md).
 - **The point travels along the line.** Moving to the next data point, the dot glides there on the line itself, through the curve that's drawn rather than a straight cut, and the tooltip rides with it. Changing lines, it settles onto the new one over the same move. It appears in place the first time, then travels. Under reduced motion it steps.
 - **Or the point tracks the mouse** (`data-hover="track"`). It follows the pointer along the line wherever it is, and snaps to a data point as it comes within `12px` of one, or half the gap to the next if the points are closer. The tooltip stays up and rides with it, on both axes, showing the nearest data point's values: the words change as the pointer passes halfway between two points, the tooltip doesn't come and go. With few points it runs free between them and is pulled in near each; with many, the snaps meet and it steps from point to point. A snap is a short glide, not a jump. A tap on a phone still goes to the nearest point.
 - **The hover is timed from the duration tokens.** Lines fade on `--duration-base`, the tooltip grows on `--duration-pop`, and the point and tooltip glide on `--duration-base`, all on `--ease-out`. Override `--line-chart-fade`, `--line-chart-grow` and `--line-chart-glide` on the chart to tune it.
@@ -18,6 +20,11 @@ Series over time, for seeing one against the rest: a quiet bundle of grey lines,
 - **Its height follows the width, or its container.** `240px` on a phone, `280px` from `500px` wide. In a card or a widget, set `--line-chart-height` on the figure.
 - **The legend is names, below.** In the data's order, under the chart, never beside it. Every name carries the chip's dot: a ring, filled for the focus. `data-legend="off"` when one series is all there is.
 - **Full width on a phone.** A chart sits on the page like a table, or on a surface like a card (`.line-chart--surface`).
+
+## Changes in v0.12.0
+
+- Identity: a series with `"id": 1`–`12` draws in that hue — its fill while quiet, its ink in focus.
+- Beside a table, the chart keeps the table's order.
 
 ## Changes in v0.11.0
 

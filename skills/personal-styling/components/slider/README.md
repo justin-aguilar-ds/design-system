@@ -23,12 +23,18 @@ A continuous value set by drag or keyboard, drawn like a compact segmented contr
 - **Gesture collisions:** `touch-action: none` on the control, pointer capture for the drag, and horizontal overscroll containment, so a drag never fights iOS swipe-back. Verify any visual change on the real gesture, not just the look.
 - The native range input stays for semantics and keyboard support. The visual track takes the focus outline.
 
+- **Live or on release, by what it changes.** When the slider moves something drawn cheaply that you're watching — a canvas, a preview, a stage — it updates live, every frame of the drag. When it recalculates records — a table, a ranking, a total — it commits on release: the fill and the value tooltip follow the thumb, and the records update once, when the thumb lifts (and on each arrow key). Live recalculation feels heavy and makes the value unreadable. Listen to `input` for live, `change` for on release.
+
 ## Use
 
 - Copy the whole `.slider-field`. Give every input a unique `id` and point the `<label for>` and `<output for>` at it.
 - The value readout is optional. Delete the `<output>` if the value isn't worth printing.
 - **The value as a tooltip:** put the `<output class="slider-value t-mono">` inside `.slider`, after the input, and drop `.slider-head`. It rides above the thumb in a pill while the slider is hovered, focused from the keyboard or held. Used in a control panel and a sheet, where the slider sits beside its label.
 - `slider.js` sets `--slider-pct` and toggles `.is-active`. Load it after the markup.
+
+## Changes in v0.6.0
+
+- When the value commits: live for a stage you watch, on release for records that recalculate.
 
 ## Changes in v0.5.0
 

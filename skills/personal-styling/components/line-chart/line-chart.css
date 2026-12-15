@@ -1,4 +1,4 @@
-/* personal-styling · line-chart · v0.11.0 */
+/* personal-styling · line-chart · v0.12.0 */
 
 /* Series over time, for comparing one against the rest. The quiet series
    are a solid grey, the focus is full ink on top, and the values come
@@ -63,6 +63,12 @@
   stroke-width: calc(var(--line-chart-weight) + 1);
 }
 .line-chart-end { fill: var(--color-text); }
+/* NEW (v0.12): identity. A series with an id draws in its hue's fill while
+   quiet and its ink in focus, so focus still leads; the end dot, the point
+   and the legend dot take the ink. Solid colours, so crossings never stack. */
+.line-chart-series.has-id { stroke: var(--id-fill); }
+.line-chart-series.has-id.is-focus { stroke: var(--id); }
+.line-chart-end.has-id { fill: var(--id); }
 
 /* The point under the pointer: a small dot in the line's own ink, ringed
    by the ground. Never the accent with a black ring. */
@@ -74,6 +80,7 @@
   transition: opacity var(--line-chart-grow) ease;
 }
 .line-chart--surface .line-chart-point { stroke: var(--color-surface); }
+.line-chart-point.has-id { fill: var(--id); }
 .line-chart:is(.has-tip, .has-point) .line-chart-point { opacity: 1; }
 
 /* The tooltip grows from the point, like the tooltip component, then
@@ -128,6 +135,8 @@
   transition: background-color var(--line-chart-fade) ease;
 }
 .line-chart-legend button.is-focus .line-chart-dot { background: currentColor; }
+.line-chart-legend button.has-id .line-chart-dot { border-color: var(--id); }
+.line-chart-legend button.has-id.is-focus .line-chart-dot { background: var(--id); }
 @media (hover: hover) and (pointer: fine) {
   .line-chart-legend button:hover { color: var(--color-text); }
 }

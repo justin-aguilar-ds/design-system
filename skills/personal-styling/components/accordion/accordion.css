@@ -1,4 +1,4 @@
-/* personal-styling · accordion · v0.6.0 */
+/* personal-styling · accordion · v0.6.1 */
 
 /* A set of sections is a list, so it sits on the page with dividers.
    Wrap it in a surface only when it is the control panel (see
@@ -30,7 +30,7 @@
   color: var(--color-text-secondary);
   transition: transform var(--duration-spring) var(--ease-spring), color var(--duration-fast) ease;   /* CHANGED: the chevron turns on the spring */
 }
-.accordion-item.is-open .accordion-chevron { transform: rotate(180deg); }
+.accordion-item.is-open > .accordion-heading .accordion-chevron { transform: rotate(180deg); }
 
 /* Hover brightens everything in the row to full ink. */
 @media (hover: hover) and (pointer: fine) {
@@ -49,13 +49,14 @@
    because a container is appearing; --ease-out, because it enters. */
 .accordion-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* v0.6.1: a wide table inside scrolls; it never widens the panel */
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
     grid-template-rows var(--duration-entrance) var(--ease-out),
     opacity var(--duration-entrance) var(--ease-out);
 }
-.accordion-item.is-open .accordion-panel {
+.accordion-item.is-open > .accordion-panel {
   grid-template-rows: 1fr;
   opacity: 1;
 }
@@ -66,7 +67,11 @@
   min-height: 0;
   overflow: hidden;
 }
-.accordion-item.is-settled .accordion-content { overflow: visible; }
+/* CHANGED (v0.6.1): its own content only. A descendant selector released
+   every accordion nested inside a settled one, so a nested panel could
+   no longer collapse. The open and chevron states above are scoped the
+   same way, for the same reason. */
+.accordion-item.is-settled > .accordion-panel > .accordion-content { overflow: visible; }
 
 /* Padding lives one level down: on the clipped element it would hold the
    collapsed panel open. */

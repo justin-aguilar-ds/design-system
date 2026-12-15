@@ -1,4 +1,4 @@
-/* personal-styling · control-panel · v0.16.0 */
+/* personal-styling · control-panel · v0.17.0 */
 
 /* One accordion item in the one surface style. The persistent rest
    shadow is the deliberate exception to "a shadow means it lifts": it
@@ -143,7 +143,7 @@
 .control-panel--docked .accordion-item.is-open .accordion-chevron { transform: none; }
 /* It can be taller than the screen: the open card scrolls inside itself
    rather than running off the top. */
-.control-panel--docked .accordion-item.is-settled .accordion-content { overflow-y: auto; }
+.control-panel--docked > .accordion-item.is-settled > .accordion-panel > .accordion-content { overflow-y: auto; }
 .control-panel--docked .accordion-content { max-height: calc(100vh - 2 * var(--space-page) - var(--height-row)); } /* minus the heading row */
 
 /* A large button pins itself to the bottom edge on phones, and the bottom
@@ -169,3 +169,38 @@
 .control-panel--full .control-panel-fields { grid-template-columns: minmax(0, 1fr); }
 .control-panel.control-panel--full .control-panel-fields > * { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
 .control-panel.control-panel--full .control-panel-fields > * > * { grid-column: auto; }
+
+/* ================================================================
+   NEW (v0.17): .control-panel--slot — the panel as the bottom slot's one
+   thing, for a tool read on a phone whose controls should never push its
+   content down. Closed, a 64px pill like everything else in the slot;
+   open, a card that grows upward over the content, hugging a stacked
+   list of fields. Its menus open upward and overflow the card unclipped
+   (the accordion releases overflow once the card has settled).
+   ================================================================ */
+.control-panel--slot {
+  width: min(280px, 100%);
+  interpolate-size: allow-keywords;
+  transition:
+    border-radius var(--duration-entrance) var(--ease-out),
+    width var(--duration-entrance) var(--ease-out);
+}
+.control-panel--slot:has(> .accordion-item:not(.is-open)) { width: max-content; }
+.control-panel--slot .accordion-content { contain: inline-size; }
+/* The heading row is the slot's height, its label inset like a large button's. */
+.control-panel--slot .accordion-trigger {
+  min-height: calc(var(--height-slot) - 2px); /* the panel's two 1px borders make up the rest */
+  padding: 0 var(--inset-slot);
+}
+.control-panel--slot:has(> .accordion-item:not(.is-open)),
+.control-panel--slot:has(> .accordion-item:not(.is-open)) .accordion-trigger {
+  border-radius: var(--radius-slot);
+}
+/* It opens upward, so the chevron points up while closed. */
+.control-panel--slot .accordion-chevron { transform: rotate(180deg); }
+.control-panel--slot .accordion-item.is-open .accordion-chevron { transform: none; }
+.control-panel--slot .accordion-body { padding: 0 var(--inset-slot) var(--inset-slot); }
+/* A stacked list: each label above its control, the control the card's width. */
+.control-panel--slot .control-panel-fields { grid-template-columns: minmax(0, 1fr); }
+.control-panel.control-panel--slot .control-panel-fields > * { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+.control-panel.control-panel--slot .control-panel-fields > * > * { grid-column: auto; }

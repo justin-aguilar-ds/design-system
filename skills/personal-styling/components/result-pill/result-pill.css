@@ -1,0 +1,18 @@
+/* personal-styling · result-pill · v0.1.0 */
+
+/* A result — an outcome that is good or bad in itself: a win, a loss, a
+   tie. The word in mono, in polarity ink, on the matching polarity fill:
+   the one place fill and ink go together on a word, because the pill is
+   small and its whole content is the result (like a calendar day). Not a
+   control, so no hover and no shadow. */
+.result-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.result-pill--gain { background: var(--color-gain-fill); color: var(--color-gain-ink); }
+.result-pill--loss { background: var(--color-loss-fill); color: var(--color-loss-ink); }
+/* Neither: the quiet fill and the grey ink, so the three line up as one set. */
+.result-pill--even { background: var(--color-fill-quiet); color: var(--color-text-secondary); }

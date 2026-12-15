@@ -1,5 +1,5 @@
 /* ============================================================
-   Personal styling tokens — v0.29.1
+   Personal styling tokens — v0.30
    Extracted from a personal portfolio site, then deliberately tightened.
    Drop this block in verbatim, then build with the tokens.
    Divergences from the source are marked CHANGED / NEW.
@@ -18,15 +18,18 @@ img, video, svg { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 
 :root {
-  /* SPACE — five steps, and nothing between them.
-     CHANGED: the source uses ten values; this cuts to five.
+  /* SPACE — six steps, and nothing between them.
+     CHANGED: the source uses ten values; this cuts to five; v0.30 adds 64 for sections.
      4 is the inner padding of a small control ONLY — a pill, a chip, a
      segment button. It is never a gap between blocks. */
   --space-4: 4px;    /* inner padding of small controls */
   --space-8: 8px;    /* label to value, icon to text */
   --space-16: 16px;  /* inside a card, between fields */
   --space-24: 24px;  /* side inset, card to card */
-  --space-48: 48px;  /* section to section */
+  --space-48: 48px;  /* group to group: the gap */
+  /* NEW (v0.30): between titled sections, when a page or a panel divides
+     into sections that each hold groups. */
+  --space-64: 64px;  /* section to section */
   --space-page: var(--space-24);        /* left and right, and anything pinned to an edge */
   /* NEW (v0.12): the top and bottom of the page flow. A role, not a new
      step: a section's worth of air above the intro and after the last
@@ -124,6 +127,23 @@ img, video, svg { display: block; max-width: 100%; }
      circle. The quiet fill over the stage, made opaque, so it reads on the
      page and on the stage, and overlapping circles never show through. */
   --color-avatar: #e6e6e6;
+  /* NEW (v0.30): IDENTITY — twelve hues that tell named people or series
+     apart: an avatar's ground (-fill) and a series' line (the ink). Only
+     for identity: never state, never gain or loss, never decoration. The
+     hues sit at least 13° from the polarity green and red. Pick one with
+     .id-1 … .id-12, which sets --id and --id-fill. */
+  --color-id-1: #cb5e73; --color-id-1-fill: #fed6da;
+  --color-id-2: #cb6440; --color-id-2-fill: #fdd8cb;
+  --color-id-3: #bb7400; --color-id-3-fill: #f5ddc2;
+  --color-id-4: #9a8700; --color-id-4-fill: #e8e3c1;
+  --color-id-5: #699630; --color-id-5-fill: #d7e8c9;
+  --color-id-6: #019f68; --color-id-6-fill: #c9ebd7;
+  --color-id-7: #009f99; --color-id-7-fill: #c0ebe8;
+  --color-id-8: #0098c0; --color-id-8-fill: #c1e9f6;
+  --color-id-9: #398ad6; --color-id-9-fill: #cbe4ff;
+  --color-id-10: #777ad8; --color-id-10-fill: #dbdfff;
+  --color-id-11: #a06cc4; --color-id-11-fill: #eadaf8;
+  --color-id-12: #bc61a0; --color-id-12-fill: #f7d6eb;
 
   /* TYPE — two families */
   --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -265,6 +285,21 @@ body {
    the value is inherently good or bad; mostly tables and tooltips. */
 .ink-gain { color: var(--color-gain-ink); }
 .ink-loss { color: var(--color-loss-ink); }
+
+/* NEW (v0.30): identity — pick a person's or a series' hue. Components read
+   --id (the ink) and --id-fill (the ground); see Colour in SKILL.md. */
+.id-1 { --id: var(--color-id-1); --id-fill: var(--color-id-1-fill); --id-text: var(--color-text); }
+.id-2 { --id: var(--color-id-2); --id-fill: var(--color-id-2-fill); --id-text: var(--color-text); }
+.id-3 { --id: var(--color-id-3); --id-fill: var(--color-id-3-fill); --id-text: var(--color-text); }
+.id-4 { --id: var(--color-id-4); --id-fill: var(--color-id-4-fill); --id-text: var(--color-text); }
+.id-5 { --id: var(--color-id-5); --id-fill: var(--color-id-5-fill); --id-text: var(--color-text); }
+.id-6 { --id: var(--color-id-6); --id-fill: var(--color-id-6-fill); --id-text: var(--color-text); }
+.id-7 { --id: var(--color-id-7); --id-fill: var(--color-id-7-fill); --id-text: var(--color-text); }
+.id-8 { --id: var(--color-id-8); --id-fill: var(--color-id-8-fill); --id-text: var(--color-text); }
+.id-9 { --id: var(--color-id-9); --id-fill: var(--color-id-9-fill); --id-text: var(--color-text); }
+.id-10 { --id: var(--color-id-10); --id-fill: var(--color-id-10-fill); --id-text: var(--color-text); }
+.id-11 { --id: var(--color-id-11); --id-fill: var(--color-id-11-fill); --id-text: var(--color-text); }
+.id-12 { --id: var(--color-id-12); --id-fill: var(--color-id-12-fill); --id-text: var(--color-text); }
 
 /* NEW (v0.22): drop, swap, rise — the one way words change in place: a
    caption, a navigation label, a list's figure after a refresh. The words
@@ -426,6 +461,18 @@ body {
     --color-stage: #141414;
     --color-fill-quiet-hover: rgba(255, 255, 255, 0.16);
     --color-avatar: #262626;
+    --color-id-1: #f08698; --color-id-1-fill: #4d292f;
+    --color-id-2: #f08d6a; --color-id-2-fill: #4d2b1f;
+    --color-id-3: #df9b44; --color-id-3-fill: #473013;
+    --color-id-4: #beac3d; --color-id-4-fill: #3c3611;
+    --color-id-5: #8fbb5f; --color-id-5-fill: #2c3b1c;
+    --color-id-6: #53c48e; --color-id-6-fill: #183e2b;
+    --color-id-7: #00c4bd; --color-id-7-fill: #043e3c;
+    --color-id-8: #1ebde3; --color-id-8-fill: #093c49;
+    --color-id-9: #67b0f9; --color-id-9-fill: #1e3751;
+    --color-id-10: #9ba1fb; --color-id-10-fill: #303251;
+    --color-id-11: #c493e8; --color-id-11-fill: #3e2d4b;
+    --color-id-12: #e189c5; --color-id-12-fill: #482a3e;
     --color-series: #3a3a3a;
     --shadow-rest: 0px 2px 14px rgba(0, 0, 0, 0.5);
     --shadow-lift: 0px 6px 20px rgba(0, 0, 0, 0.7);
@@ -458,6 +505,18 @@ body {
   --color-stage: #141414;
   --color-fill-quiet-hover: rgba(255, 255, 255, 0.16);
   --color-avatar: #262626;
+  --color-id-1: #f08698; --color-id-1-fill: #4d292f;
+  --color-id-2: #f08d6a; --color-id-2-fill: #4d2b1f;
+  --color-id-3: #df9b44; --color-id-3-fill: #473013;
+  --color-id-4: #beac3d; --color-id-4-fill: #3c3611;
+  --color-id-5: #8fbb5f; --color-id-5-fill: #2c3b1c;
+  --color-id-6: #53c48e; --color-id-6-fill: #183e2b;
+  --color-id-7: #00c4bd; --color-id-7-fill: #043e3c;
+  --color-id-8: #1ebde3; --color-id-8-fill: #093c49;
+  --color-id-9: #67b0f9; --color-id-9-fill: #1e3751;
+  --color-id-10: #9ba1fb; --color-id-10-fill: #303251;
+  --color-id-11: #c493e8; --color-id-11-fill: #3e2d4b;
+  --color-id-12: #e189c5; --color-id-12-fill: #482a3e;
   --color-series: #3a3a3a;
   --shadow-rest: 0px 2px 14px rgba(0, 0, 0, 0.5);
   --shadow-lift: 0px 6px 20px rgba(0, 0, 0, 0.7);
@@ -493,6 +552,18 @@ body {
   --color-stage: #f5f5f5;
   --color-fill-quiet-hover: rgba(0, 0, 0, 0.1);
   --color-avatar: #e6e6e6;
+  --color-id-1: #cb5e73; --color-id-1-fill: #fed6da;
+  --color-id-2: #cb6440; --color-id-2-fill: #fdd8cb;
+  --color-id-3: #bb7400; --color-id-3-fill: #f5ddc2;
+  --color-id-4: #9a8700; --color-id-4-fill: #e8e3c1;
+  --color-id-5: #699630; --color-id-5-fill: #d7e8c9;
+  --color-id-6: #019f68; --color-id-6-fill: #c9ebd7;
+  --color-id-7: #009f99; --color-id-7-fill: #c0ebe8;
+  --color-id-8: #0098c0; --color-id-8-fill: #c1e9f6;
+  --color-id-9: #398ad6; --color-id-9-fill: #cbe4ff;
+  --color-id-10: #777ad8; --color-id-10-fill: #dbdfff;
+  --color-id-11: #a06cc4; --color-id-11-fill: #eadaf8;
+  --color-id-12: #bc61a0; --color-id-12-fill: #f7d6eb;
   --color-series: #d2d2d2;
   --shadow-rest: 0px 2px 14px rgba(0, 0, 0, 0.04);
   --shadow-lift: 0px 6px 20px rgba(0, 0, 0, 0.18);

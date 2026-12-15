@@ -22,6 +22,11 @@ Sections that open and close under a heading row, for content worth having but n
 - `accordion.js` fires a bubbling `accordion-toggle` event with `detail.open`.
 - Once a panel has finished opening it stops clipping (`.is-settled`), so a picker menu or tooltip inside it isn't cut off. Once it has finished closing the item gets `.is-collapsed`, so a container can change shape at a moment its height is final.
 
+## Changes in v0.6.1
+
+- A settled item releases the overflow of its own content only, so an accordion nested inside an open one (a control panel in a demo, a panel in a section) still collapses. The open state and the chevron are scoped to the item's own panel and heading the same way.
+- The panel's column can shrink, so a wide table inside it scrolls instead of widening the page.
+
 ## Changes in v0.6.0
 
 - The chevron turns on the spring. The panel's height keeps the ease: size never springs.

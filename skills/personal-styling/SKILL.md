@@ -49,11 +49,13 @@ Every page is built for a form factor: the device the person is prompting from, 
 - **Iterate in their form factor.** When working on feedback, reproduce the problem and confirm the fix at the person's form factor first. From a phone: a 390px-wide viewport with touch on, and touch interactions (tap, long press, swipe, a pinned control under the thumb). From a desktop: a desktop-width viewport with a mouse (hover, the cursor, a sticky or docked panel). A fix confirmed only at the other size isn't confirmed.
 - **A problem reported on mobile is solved on mobile.** Reproduce it on a phone-sized screen with touch before changing anything, and check the fix there. Desktop gets a pass afterwards, so the fix for one doesn't break the other.
 - **Say where you checked.** Name the form factor in the reply ("checked at 390px with touch"), so the person knows the fix was seen where they'll see it.
+- **Check it beside its neighbour.** A visual is done when it has been seen next to what it will sit beside — the table it explains, the chart above it, the tab it shares a header with — not on its own. Most reversals come from that view.
+- **Check it in the host.** When a tool lives inside an app's web view, check it there. A browser proves the browser: navigation, fixed positioning and touch behave differently inside a host.
 
 ## The six rules that matter most
 
-1. **Monochrome plus one accent, spent sparingly.** Black text, 50%-black secondary text, white ground, and `#FCFF28` for *attention* — never for state. If two things on screen are accented, the rule is already broken. The only other colour is polarity: green and red for values that are good or bad (see Colour).
-2. **Five spacing steps: 4, 8, 16, 24, 48, and the room.** Every gap lands on a step: `48` between groups, on every page. `4` is the inner padding of a small control only — never a gap between blocks. The one distance that isn't a step is the room: the height left over below the hero, given to the page on purpose. Any other value off the scale is a mistake, not a nuance. The scale stops at the stage's edge: inside the stage, space is the stage's own (see Surfaces).
+1. **Monochrome plus one accent, spent sparingly.** Black text, 50%-black secondary text, white ground, and `#FCFF28` for *attention* — never for state. If two things on screen are accented, the rule is already broken. The only other colours are polarity, green and red for values that are good or bad, and identity, twelve hues that tell named people or series apart (see Colour).
+2. **Six spacing steps: 4, 8, 16, 24, 48, 64, and the room.** Every gap lands on a step: `48` between groups, on every page, and `64` between titled sections where a page or panel has them. `4` is the inner padding of a small control only — never a gap between blocks. The one distance that isn't a step is the room: the height left over below the hero, given to the page on purpose. Any other value off the scale is a mistake, not a nuance. The scale stops at the stage's edge: inside the stage, space is the stage's own (see Surfaces).
 3. **Lead with the title; three type styles to a card.** The title is the first thing on the screen, with nothing small above it. A card takes a title, body copy, and one emphasis — the large number *or* the mono detail, never both.
 4. **Lists live on the page; surfaces are for content.** Dividers carry structure. A card is for an image, a chart, a demo, or a real card being shown — not for wrapping a list of rows. There is exactly **one** surface style: white fill + `#ececec` hairline, with `0 2px 14px rgba(0,0,0,.04)` added only if it lifts on hover. Buttons are the exception: every button-shaped control carries that shadow at rest — see Buttons.
 5. **The spring is the signature; two curves do the rest.** Things that arrive pop into place on the spring (`--ease-spring` over `--duration-spring`): a menu, a tooltip, a check, a chevron's turn, a fill landing on its choice, a press springing back. `cubic-bezier(0.23, 1, 0.32, 1)` for the rest of what enters or leaves; plain `ease` for hover and colour. Never mix them up.
@@ -61,7 +63,7 @@ Every page is built for a form factor: the device the person is prompting from, 
 
 ## Colour
 
-Effectively monochrome. The palette is a ground, a text colour, a half-strength text colour, and three near-invisible blacks — plus the accent, and polarity's green and red for good and bad values.
+Effectively monochrome. The palette is a ground, a text colour, a half-strength text colour, and three near-invisible blacks — plus the accent, polarity's green and red for good and bad values, and identity's twelve hues for telling people apart.
 
 | Role | Value | Where |
 |---|---|---|
@@ -69,6 +71,7 @@ Effectively monochrome. The palette is a ground, a text colour, a half-strength 
 | Primary text | `#000000` | display type, button/nav labels only |
 | Secondary text | `#808080` | **the default** — chrome, intro copy, captions, all metadata; and every grey mark — an icon, a dot, initials |
 | Avatar | `#e6e6e6` | the solid circle behind initials or an icon (`--color-avatar`) |
+| Identity | twelve hues, each an ink and a fill | a person's avatar and a named series' line (`--color-id-1` … `-12`, `.id-1` … `.id-12`) |
 | Hairline | `#ececec` | border on every floating surface |
 | Subtle fill | `rgba(0,0,0,0.04)` | a quiet filled row or track |
 | Accent | `#FCFF28` | one mark that needs the eye, under black text |
@@ -94,7 +97,8 @@ glance.
 
 - Only when the user explicitly asks for it, or when the data itself is a
   good/bad signal (impact on a total, a gain vs a loss). Never decoration,
-  never branding, never a status badge.
+  never branding, never a status badge. A result (win, loss, tie) is the one
+  pill polarity fills: see the result pill below.
 - **A fill, most often.** `--color-gain-fill` and `--color-loss-fill` are
   soft tints with the value on top in full ink; in a table, `.table-gain`
   and `.table-loss`. The common case: a table whose signed cells read as a
@@ -104,14 +108,44 @@ glance.
   `.ink-loss` anywhere. Mostly in tables (a change column, an up or down
   arrow) and tooltips (`data-tooltip-ink`). Body copy and headings stay in
   the usual inks.
-- **One signal per value.** Fill or ink, never both on the same value. The one exception is a small tile whose whole content is the value, such as a calendar day: at that size the ink alone is too faint and the fill alone doesn't say how far, so the fill and the ink go together (see `components/calendar/`). A table cell and a large figure still take one.
+- **One signal per value.** Fill or ink, never both on the same value. The exceptions are small things whose whole content is the value — a calendar day, a result pill: at that size the ink alone is too faint and the fill alone doesn't say how far, so the fill and the ink go together (see `components/calendar/`, `components/result-pill/`). A table cell and a large figure still take one.
 - **Polarity is for values, not states.** A signed figure (`+0.35`, `−$1,200`)
   or the arrow beside it takes polarity; a state (`Failed`, `Delivered`)
   stays glyph + word in black (see State without colour). A loss in red ink
   is still legible on its own: the sign carries the meaning, the colour
   speeds it up.
+- **A result is polarity, in a pill.** An outcome that is good or bad in
+  itself — Win, Loss, Tie — is a mono word on a pill filled with the polarity
+  fill and set in the polarity ink; a tie takes the quiet fill and the grey
+  ink (`components/result-pill/`). It is a result, not a state: `Delivered`
+  and `Failed` stay glyph + word.
 - The accent stays the attention colour. Polarity never replaces it, and
   the two never compete as signals on one view.
+
+### Identity — the second colour exception
+
+Twelve hues for one job: **telling named people or series apart** — an
+avatar, the line of a person in a comparison, the dot beside their name.
+
+- **Each hue is a pair.** `--color-id-N` is the ink, for a line, a dot or a
+  ring; `--color-id-N-fill` is the soft ground, for an avatar. Pick one with
+  `.id-N`, which sets `--id` and `--id-fill` for whatever is inside.
+- **A person keeps their hue everywhere.** The same `.id-N` on their avatar,
+  their line and their legend dot, on every view. Assign hues in a fixed
+  order (by name or by join order), never by rank, so a hue never moves when
+  the order does.
+- **Identity never means anything.** Never state, never gain or loss, never
+  the accent's attention, never decoration. A person's hue never fills a
+  result pill, and a gain never turns a line green. The hues sit at least
+  13° away from the polarity green and red so the two never read as one.
+- **Initials stay black on the fill.** The ink is for marks; text on a
+  coloured avatar is `--color-text`, mono, so it stays readable on every hue.
+- **Grey is still the default.** Records with no identity to keep (a list of
+  transactions, a set of files) keep the avatar grey and the series grey.
+  Colour goes in when the reader must follow named people across views.
+- **In a chart, focus still leads.** Lines draw in their fills, quiet; the
+  one in focus draws in its ink, one step heavier, on top
+  (`components/line-chart/`).
 
 ## State without colour
 
@@ -166,6 +200,7 @@ and meaningful takes full ink, including a toast, which arrives unasked.
 
 When two pieces of text need a hierarchy, take a pairing from `patterns/type-pairs/` — seven of them, subtle to expressive — rather than composing one.
 
+- **A section title reuses a role.** Label, as the table's and the panel's headings are; Title where a section leads a tool's tab. Never a new treatment invented for one section: if a section seems to need its own title style, it is usually a component that already has one.
 - **Weight 500 everywhere.** 600 on anything interactive. Never 400, never 700, never bold display type.
 - **Five roles.** Display 56/64, Title 32/38, Label 16/19 at 600, Body 16/19, Caption 14/18 — plus Interactive and Mono below. A card uses three of them, maximum.
 - **Tracking is negative only where the size earns it.** Everything 16px and under sits at `-0.1px` — Label, Interactive, Body and Caption alike. Display takes `-1px` at 56px, Title `-0.6px` at 32px. Positive `0.3px` on uppercase mono.
@@ -178,7 +213,7 @@ When two pieces of text need a hierarchy, take a pairing from `patterns/type-pai
 - **Mono is always weight 500 — never bold.** Set the weight explicitly on the mono role so heading/title semantics, inherited control styles, and browser defaults can never promote it to 600 or 700. The collapsible control-panel title exception changes mono’s role, not its weight.
 - **A rank, initials and a day are values.** A rank numeral in an ordered list is mono, on the name's line. Initials in an avatar are mono, in the grey ink. Days are three letters — MON TUE — never one (M T), in a label or on an axis.
 - **Rule of thumb: a number is often mono, a word almost never is.** If the mono text you're about to write is a phrase, it belongs in Caption or Label.
-- **Mono is never a subtitle, a general section header, a field label, or a table column header.** Overusing it is the single easiest way to make the style look like a costume rather than a system — it turns ordinary labels into metadata and slows the whole page down to be read. Four exceptions, and only four: the title and field labels inside a control panel, the links of stage navigation (each names the view it goes to, beside a bare arrow — `components/stage-nav/`), the tooltip, and the name above a figure in a type pair (`patterns/type-pairs/`) — a figure's name is closer to an axis label than a heading. (A stage and sheet's title is mono only while it docks like a panel on a wide screen; on a phone, where it is a 64px pill in the bottom slot, it is Label like the large button.) Budget mono like the accent: if a view is speckled with small caps, cut it back.
+- **Mono is never a subtitle, a general section header, a field label, or a table column header.** Overusing it is the single easiest way to make the style look like a costume rather than a system — it turns ordinary labels into metadata and slows the whole page down to be read. Four exceptions, and only four: the title and field labels inside a control panel, the links of stage navigation (each names the view it goes to, beside a bare arrow — `components/stage-nav/`), the tooltip, and the name above a figure in a type pair (`patterns/type-pairs/`) — a figure's name is closer to an axis label than a heading. (A stage and sheet's title is mono only while it docks like a panel on a wide screen; on a phone, where it is a 64px pill in the bottom slot, it is Label like the large button. The same goes for a control panel in the bottom slot.) Budget mono like the accent: if a view is speckled with small caps, cut it back.
 - The one exception the source documents is a **label under the cursor** — the hover-cursor pill is `-0.25px` and full black, because it has to read instantly at pointer speed.
 
 ## Controls: heights and insets
@@ -199,16 +234,18 @@ When two pieces of text need a hierarchy, take a pairing from `patterns/type-pai
 
 ## Space & layout
 
-- **Five steps, and nothing between them: `4 / 8 / 16 / 24 / 48`.**
+- **Six steps, and nothing between them: `4 / 8 / 16 / 24 / 48 / 64`.**
   - `4` — inner padding of a small control (pill, chip, segment button), and a frame to the fill inside it. Never a gap between blocks.
   - `8` — label to value, icon to text, a label to its mark.
   - `16` — inside a card, between fields, a label to a compact control's edge.
   - `24` — the page's side inset, the inset of anything pinned to an edge, card to card, a label to a 64px control's edge.
   - `48` — **the gap**: between groups on every page, tools included, and the top and bottom of the page.
+  - `64` — **between sections**: where a page or a dense data panel divides into titled sections, each holding groups, the sections are `64` apart and the groups inside them stay at `48`. A page with no section titles never uses it. `--space-64`.
 - **The scale governs the page, not the inside of the stage.** A piece on the stage is placed by the stage, as a share of its size (see Surfaces). Everything outside it, and everything inside a component, lands on a step.
 - **Two kinds of space: the gap and the room.** Every distance between groups is one of two things. The gap is fixed at `48`. The room is whatever height is left once everything is placed: there is one, below the hero, and with a lot of content it is zero and the page flows at the gap. Write the room as `margin-top: auto` on what follows the hero, never as a number. **Nothing is ever padded to push content down**: a section given a min-height or a spacer to fill the screen is the mistake the room exists to avoid.
-- **The page is `48` top and bottom, `24` at the sides.** `--space-page-block` (48) opens and closes the page flow: the air above the title is a section's worth, twice the sides, which gives the opening its weight. `--space-page` (24) is the side inset and the inset of everything pinned to an edge — a docked panel, the bottom slot — on every side. Both are roles that point at existing steps; there is no sixth step.
+- **The page is `48` top and bottom, `24` at the sides.** `--space-page-block` (48) opens and closes the page flow: the air above the title is a section's worth, twice the sides, which gives the opening its weight. `--space-page` (24) is the side inset and the inset of everything pinned to an edge — a docked panel, the bottom slot — on every side. Both are roles that point at existing steps; they add no step.
 - **Derived values are roles, written as `calc()`.** A segment's label pads by edge − fill (`calc(var(--inset-control) - var(--inset-fill))`, 12); a position below a line of type adds its line height. Write the arithmetic, with a comment, never the resulting number. E.g. `top: calc(var(--space-page) + 35px); /* site-name line-height 19px + 16px margin */`.
+- **Paired rows run flush to their container.** Where a row pairs a name with a value, the name sits on the container's left content edge and the value on its right — no inset of their own — so every row above and below shares the two lines. An inset pair beside a flush one reads as drift. The list row and the table already work this way (`components/list-row/`, `components/table/`).
 - **One grid: three columns, `24` apart.** On a wide screen, anything set side by side uses three equal columns with the `24` gap; on a phone, one. Content gets room to breathe at three, and every grid on a page shares the same lines.
   - **Tiles take a column each** — specimens, icons, examples, three across. Small tiles (colour swatches) split a column in two: six across. A tile is the stage at one size, its name and sentence under it. A grid whose items set their own widths is a list pretending to be a grid.
   - **Lists follow the same columns.** One column is the strong default: the name, its sentence under it, a value at the right of the name's line. Two columns are common when names are scanned down the left: the name takes the first column, a third of the width, and the description the other two. Three columns are the least common: a name, a description and a value, a third each. Because every list sits on the same three columns, the second column starts at the same place in every list on the page — never wherever a row's content happens to end.
@@ -237,6 +274,7 @@ How a screen is arranged. Decide it before any styling.
 - **Top is the default composition.** The title at the top, the hero right under it at the gap. With little content, the rest is anchored to the bottom — above the bottom slot when there is one — and the room sits between; with a lot, the rest follows at the gap and the page scrolls. Centre (the hero midway) and Bottom (the hero down with its support) are only for a single object that should float.
 - **The hero is sized from the screen**, not a fixed number: a share of its width or height (a card about two-thirds of the width, media at the column's full width, a chart card about 60% of the screen tall), so it fills a phone and a desktop alike.
 - **A tool is dense from the top.** No composition and no room: the title, then everything at the gap, read from the top. Figures, charts and tables; the controls docked to the corner (`patterns/control-panel/`); two columns on a wide screen where the content allows; full width.
+- **In a tool with tabs, the tab's header is the page's header.** Each tab opens with its own title row — the title and the control that belongs to it — and nothing stands above it: no app title, no wordmark. Every tab's header takes the same size (Title on a phone, Display on a wide screen), so switching tabs never moves the page's weight, and its content starts `24` below the header row on every tab.
 - **Expression lives in the arrangement.** A page feels designed because of its space, its hero and what's left out; a tool because of its precision. Neither gets a different button, a louder colour or more motion.
 - **Inside a host's frame, the frame is the screen.** A tool often runs embedded — an artifact viewer, a side panel, an app's own chrome around it. Size from the container, not the window: container queries and `100%`, never `100vw` or `100vh`, which measure a window the tool doesn't own. Nothing fixed escapes the frame, and nothing assumes it is the full browser: the bottom slot, a docked panel and a takeover sit inside it.
 - **Fixed things at the bottom clear the safe area.** Anything pinned to the bottom edge — the bottom slot, a thumb button, a takeover's way back, a sheet's pill — adds `env(safe-area-inset-bottom)` to its inset, and the page declares `viewport-fit=cover` so the value is real. Without it a phone's home bar sits on the main action.
@@ -281,6 +319,16 @@ The constraint that does the most work in practice.
 
 **Show the rule, don't describe it.** When you need to state a choice — a rule, a do/don't, a before/after — the default form is a **two-column comparison row**: the generic version on the left under a secondary label, the house version on the right under a full-ink one, on the page with a divider above. It is faster to read than a paragraph, it proves the rule instead of asserting it, and it needs no card. Use it wherever you would otherwise write "prefer X to Y".
 
+## Data beside data
+
+When two views show the same records — a chart beside the table it comes from, two summaries in one panel — they are read across, not one at a time.
+
+- **The order is locked.** A chart beside a table of the same items keeps the table's order, even where a sorted chart would read better alone. The eye scans from a row to its bar; a reordered chart makes it hunt.
+- **Similar views differ in form.** Two bar charts side by side read as one chart repeated. Make one chunky and full width, keep the other fine, or change one's form, so the eye tells them apart before it reads either.
+- **Prefer a measure with spread.** A summary that barely moves between subjects — an average that puts everyone within a few tenths of each other — says nothing. Use the measure that separates them (a share, a rate against the field), and demote or cut a figure that clusters.
+- **Print what the colours compare against.** Where cells are coloured against a baseline, print the baseline beside the table, aligned to its columns, with the rule in words ("green above 10.2"). The reader can check the table against its own explanation without asking. When a personal baseline is in play, print both rows.
+- **Check the density at phone width first.** Before building a chart of many series, sketch it at `390px`: twelve lines that read on a desktop can be a tangle on a phone. Cut the series or switch the form then, not after it's built.
+
 ## Labels
 
 The heading names the section and the content names itself. Most labels are a second name for something already named, and a page of them reads dense and administrative. Lean towards none.
@@ -319,6 +367,7 @@ rules.
 | Component | Reach for it when | Folder |
 |---|---|---|
 | Button | an action needs a control — the pill, the large pill for a screen's main action, or the quiet text treatment for infrequent actions | `components/button/` |
+| Result pill | an outcome that is good or bad in itself — Win, Loss, Tie — in the polarity colours | `components/result-pill/` |
 | Toggle chip | several filters must be seen and flipped at once — and a select or segmented control won't do | `components/chip/` |
 | Range slider | a continuous value, set by drag or keyboard | `components/slider/` |
 | Segmented control | one choice out of a few, always visible — a view switch, a denominator, the page nav | `components/segmented/` |
@@ -512,6 +561,9 @@ These are the recognisable moves. Reach for them when the context fits; don't fo
 
 Sentence case. Em dashes with spaces. Short, flat, unsold: "Designer at a small software company", "Built for checking quickly.", "Previously — a spreadsheet, then a script". No exclamation marks, no "Unlock", no "Seamlessly". Mono microcopy is uppercase.
 
+- **A method is explained as principles, in the present tense.** Say what a ranking or a score is trying to do and how. Its history — versions, dates, what changed — lives in the repo, never under the table.
+- **Three sentences, at most, beside a table.** An explanation that needs a fourth means the table is missing a printed number: print it (see Data beside data).
+
 ## Avoid these defaults
 
 The point of this skill is output that doesn't read as model-generated. These are the tells:
@@ -528,7 +580,7 @@ The point of this skill is output that doesn't read as model-generated. These ar
 | Grey-100/200 borders and `shadow-lg` cards | `#ececec` hairline, shadow only if it lifts |
 | Three-column feature grid with icon circles | One hero under the title, sized from the screen |
 | Emoji in headings or labels | Nothing, or uppercase mono |
-| Coloured badge pills (green/amber/red tints) | Mono uppercase text at 50% black. Polarity is never a badge either: a fill on a table cell, or ink on a signed value |
+| Coloured badge pills (green/amber/red tints) | Mono uppercase text at 50% black. Polarity is never a badge either: a fill on a table cell, or ink on a signed value. A result (Win / Loss / Tie) is the one pill: `components/result-pill/` |
 | Centred hero: big title, subtitle, two CTAs | The title first, the hero under it, the nav in the bottom slot |
 | Glassmorphism throughout | One blurred element, at most |
 | Tailwind utility soup with arbitrary values | The tokens in `tokens.css` |
@@ -539,7 +591,7 @@ The point of this skill is output that doesn't read as model-generated. These ar
 | Permanent secondary text for every detail | A hover reveal, with the detail in a tooltip |
 | A coloured status badge, or status by opacity | Glyph + word at full ink |
 | A card with four type styles | Title + body + one emphasis |
-| `gap: 10px`, `padding: 13px`, odd one-off values | 4 / 8 / 16 / 24 / 48, no exceptions |
+| `gap: 10px`, `padding: 13px`, odd one-off values | 4 / 8 / 16 / 24 / 48 / 64, no exceptions |
 | Content running the full width of a 2560px monitor | `--container` (1280px), or `--container-read` (720px) for reading, centred |
 | A list, table or feed wrapped in a card | A heading and dividers on the page |
 | A `fill-subtle` box used as a quieter card | Nothing, or a divider. One surface style only |
@@ -567,3 +619,17 @@ The point of this skill is output that doesn't read as model-generated. These ar
 - **Padding to fill the screen.** A section given a min-height, or a spacer, so the next one lands below the fold. The room does that job, and only when there's room to give.
 - **Putting small things above the title.** A name, a breadcrumb, a Close link: they make the title read weaker and take the room the composition needs.
 - **Calling it a tool because of the topic.** "Dashboard", "tracker" and "planner" don't make a tool; working through data does.
+
+## Before calling it done
+
+Each of these was built, seen live and undone. One look each.
+
+- A chart beside a table follows the table's order.
+- No summary figure that clusters; each one separates its subjects.
+- No title above a tab's own header.
+- No custom selector, slot height or panel where a component does the job: the picker, the segmented control, the slider, the bottom slot at 64, the control panel's placements.
+- No style toggle left in from building. The chosen style is the only style.
+- A slider that recalculates records commits on release.
+- No chart drawn before its density was checked at phone width.
+- Dividers are `--color-divider`, never a one-off line; a panel on a phone keeps `16` inside, not more.
+- Seen beside its neighbour, at the person's form factor, in the host it lives in.
