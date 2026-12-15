@@ -1,5 +1,5 @@
 /* ============================================================
-   Personal styling tokens — v0.30
+   Personal styling tokens — v0.31
    Extracted from a personal portfolio site, then deliberately tightened.
    Drop this block in verbatim, then build with the tokens.
    Divergences from the source are marked CHANGED / NEW.
@@ -70,7 +70,10 @@ img, video, svg { display: block; max-width: 100%; }
   --color-hairline: #ececec;                    /* CHANGED from #f8f8f8 */
   --color-hairline-strong: rgba(0, 0, 0, 0.12);
   --color-fill-subtle: rgba(0, 0, 0, 0.04);   /* SELECTED STATE ONLY — never a container */
-  --color-divider: rgba(0, 0, 0, 0.08);
+  /* CHANGED (v0.31): solid. 8% black on white, made opaque, is the hairline
+     (#ececec), so the divider is the hairline: lines never stack darker
+     where they meet or overlap. */
+  --color-divider: var(--color-hairline);
   --color-overlay-backdrop: rgba(255, 255, 255, 0.8);  /* declared, unused */
 
   /* RANGE SLIDER */
@@ -448,7 +451,7 @@ body {
     --color-hairline: rgba(255, 255, 255, 0.16);
     --color-hairline-strong: rgba(255, 255, 255, 0.24);
     --color-fill-subtle: rgba(255, 255, 255, 0.06);
-    --color-divider: rgba(255, 255, 255, 0.1);
+    --color-divider: #1a1a1a;   /* 10% white on black, made opaque */
     --color-accent-soft: rgba(252, 255, 40, 0.28);
     --color-overlay-backdrop: rgba(0, 0, 0, 0.8);
     --color-glass: rgba(0, 0, 0, 0.5);
@@ -492,7 +495,7 @@ body {
   --color-hairline: rgba(255, 255, 255, 0.16);
   --color-hairline-strong: rgba(255, 255, 255, 0.24);
   --color-fill-subtle: rgba(255, 255, 255, 0.06);
-  --color-divider: rgba(255, 255, 255, 0.1);
+  --color-divider: #1a1a1a;   /* 10% white on black, made opaque */
   --color-accent-soft: rgba(252, 255, 40, 0.28);
   --color-overlay-backdrop: rgba(0, 0, 0, 0.8);
   --color-glass: rgba(0, 0, 0, 0.5);
@@ -539,7 +542,7 @@ body {
   --color-hairline: #ececec;
   --color-hairline-strong: rgba(0, 0, 0, 0.12);
   --color-fill-subtle: rgba(0, 0, 0, 0.04);
-  --color-divider: rgba(0, 0, 0, 0.08);
+  --color-divider: var(--color-hairline);
   --color-accent-soft: rgba(252, 255, 40, 0.42);
   --color-overlay-backdrop: rgba(255, 255, 255, 0.8);
   --color-glass: rgba(255, 255, 255, 0.5);

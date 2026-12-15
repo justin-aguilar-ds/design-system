@@ -75,12 +75,13 @@ Effectively monochrome. The palette is a ground, a text colour, a half-strength 
 | Hairline | `#ececec` | border on every floating surface |
 | Subtle fill | `rgba(0,0,0,0.04)` | a quiet filled row or track |
 | Accent | `#FCFF28` | one mark that needs the eye, under black text |
-| Divider | `rgba(0,0,0,0.08)` | rules between list rows |
+| Divider | `#ececec` | rules between list rows: the hairline's grey, solid (`--color-divider`) |
 
 - **Secondary is the default text colour**, not an exception. Black is reserved for the display line and for labels on interactive surfaces. This inversion of the usual habit is a large part of the look.
 - **The accent is for attention, not state.** The whole budget is three things: a value that needs the reader's eye (`.flag`), the text they have selected (`::selection`), and the single point under the pointer on a chart. That's it.
 - **A selected tab, a current nav item, a pressed segment are state** — they take `--color-fill-subtle`. Selection is structure; the accent is emphasis. Painting every active control with it is the mistake, and it's an easy one: the controls are the things you notice building a page, so they're the first place the colour lands.
 - Always a *fill* under black text. Never a text colour on the ground (yellow on white is unreadable), never a data series, never decoration. Anything sitting on it takes `--color-accent-ink`.
+- **Lines are solid too.** The divider is the hairline's grey (`#ececec`; `#1a1a1a` in dark), never black at an opacity, so lines don't darken where they meet or cross a fill.
 - **One grey ink, solid.** `--color-text-secondary` is `#808080`: 50% black on white, made opaque, and the same value in dark. Text and marks share it. It is solid so an icon's crossing strokes never stack darker; never draw a grey mark in black at an opacity.
 - **Media is content, so an empty media slot is the surface**: white, the hairline, the card radius, with a glyph in the grey ink while it waits. Never stage grey, which disappears when the slot sits on a stage.
 - **Quiet data takes a solid grey.** The background series in a chart are `--color-series`, never black at an opacity: translucent lines stack darker where they cross. The one in focus is full ink.
@@ -631,5 +632,5 @@ Each of these was built, seen live and undone. One look each.
 - No style toggle left in from building. The chosen style is the only style.
 - A slider that recalculates records commits on release.
 - No chart drawn before its density was checked at phone width.
-- Dividers are `--color-divider`, never a one-off line; a panel on a phone keeps `16` inside, not more.
+- Dividers are `--color-divider`, solid, never black at an opacity or a one-off line; a panel on a phone keeps `16` inside, not more.
 - Seen beside its neighbour, at the person's form factor, in the host it lives in.
